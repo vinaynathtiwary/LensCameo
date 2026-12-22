@@ -1,0 +1,6 @@
+{
+  "name": "LensCameo Motion Production",
+  "description": "Photography, videography, and cinematography for weddings, family celebrations, car deliveries, documentaries, and brands across Delhi NCR.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
