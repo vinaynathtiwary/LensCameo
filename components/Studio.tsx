@@ -39,7 +39,7 @@ export function Brand({ full = false }: { full?: boolean }) {
     </Link>
   );
 }
-function WhatsAppIcon({ size = 21 }: { size?: number }) {
+export function WhatsAppIcon({ size = 21 }: { size?: number }) {
   return (
     <svg
       width={size}

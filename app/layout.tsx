@@ -1,9 +1,8 @@
 import Link from 'next/link';
-import { Phone, MessageCircle, CalendarDays } from 'lucide-react';
 import { Cormorant_Garamond, Plus_Jakarta_Sans } from 'next/font/google';
 import { siteConfig as site } from '@/data/siteConfig';
 import { contactConfig } from '@/data/contact';
-import { Brand, Contacts, links } from '@/components/Studio';
+import { Brand, Contacts, links, WhatsAppIcon } from '@/components/Studio';
 import SiteHeader from '@/components/SiteHeader';
 import './globals.css';
 
@@ -74,20 +73,14 @@ export default function RootLayout({
           </div>
           <Contacts />
         </footer>
-        <aside className="quick" aria-label="Quick enquiry">
-          <a href={'tel:' + contactConfig.phone}>
-            <Phone />
-            Call
-          </a>
-          <a href={links.WhatsApp}>
-            <MessageCircle />
-            WhatsApp
-          </a>
-          <Link href="/contact#enquiry">
-            <CalendarDays />
-            Check date
-          </Link>
-        </aside>
+        <a
+          className="floating-whatsapp"
+          href={links.WhatsApp}
+          aria-label="Chat with LensCameo on WhatsApp"
+          title="Chat on WhatsApp"
+        >
+          <WhatsAppIcon size={30} />
+        </a>
       </body>
     </html>
   );
