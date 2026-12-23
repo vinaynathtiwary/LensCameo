@@ -28,6 +28,7 @@ const schema = {
   '@context': 'https://schema.org',
   '@type': 'LocalBusiness',
   name: site.fullBrandName,
+  logo: site.siteUrl + '/lenscameo.png',
   url: site.siteUrl,
   description: site.defaultDescription,
   areaServed: contactConfig.serviceAreas,
@@ -53,7 +54,7 @@ export default function RootLayout({
         <SiteHeader />
         <main id="main">{children}</main>
         <footer>
-          <Brand />
+          <Brand full />
           <Contacts />
         </footer>
       </body>

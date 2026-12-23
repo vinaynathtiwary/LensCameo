@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { Aperture, ArrowUpRight } from 'lucide-react';
+import Image from 'next/image';
+import { ArrowUpRight } from 'lucide-react';
 import { contactConfig as c } from '@/data/contact';
 export const links = {
   WhatsApp: 'https://wa.me/' + c.whatsapp,
@@ -8,10 +9,24 @@ export const links = {
   Facebook: 'https://www.facebook.com/profile.php?id=61598141330613',
   LinkedIn: 'https://www.linkedin.com/company/lenscameo',
 };
-export function Brand() {
+export function Brand({ full = false }: { full?: boolean }) {
+  if (full) {
+    return (
+      <Link href="/" className="full-logo">
+        <Image
+          src="/lenscameo.png"
+          width={160}
+          height={160}
+          alt="LensCameo Motion Production"
+        />
+      </Link>
+    );
+  }
   return (
     <Link className="brand" href="/">
-      <Aperture size={42} strokeWidth={1.4} />
+      <span className="brand-mark">
+        <Image src="/lenscameo.png" alt="" width={100} height={100} loading="eager" />
+      </span>
       <span>
         LensCameo<small>Motion Production</small>
       </span>

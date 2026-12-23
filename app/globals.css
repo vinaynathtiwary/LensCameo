@@ -96,15 +96,31 @@ header {
     serif;
   letter-spacing: -1.2px;
 }
-.brand svg,
 .base a svg,
 em,
 .more svg,
 .outline svg {
   color: var(--gold);
 }
-.brand svg {
-  width: 34px;
+.brand-mark,
+.full-logo {
+  overflow: hidden;
+  border-radius: 10px;
+}
+.brand-mark {
+  position: relative;
+  width: 38px;
+  height: 38px;
+}
+.brand-mark img {
+  position: absolute;
+  width: 200%;
+  height: auto;
+  left: -49%;
+  top: -27%;
+}
+.full-logo img {
+  display: block;
 }
 .brand small {
   display: block;
@@ -585,8 +601,9 @@ iframe {
   .brand {
     font-size: 35px;
   }
-  .brand svg {
-    width: 42px;
+  .brand-mark {
+    width: 48px;
+    height: 48px;
   }
   .brand small {
     font-size: 8px;
