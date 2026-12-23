@@ -1,0 +1,55 @@
+import Link from 'next/link';
+import { Aperture, ArrowUpRight } from 'lucide-react';
+import { contactConfig as c } from '@/data/contact';
+export const links = {
+  WhatsApp: 'https://wa.me/' + c.whatsapp,
+  Email: 'mailto:' + c.email,
+  Instagram: c.instagramUrl,
+  Facebook: 'https://www.facebook.com/profile.php?id=61598141330613',
+  LinkedIn: 'https://www.linkedin.com/company/lenscameo',
+};
+export function Brand() {
+  return (
+    <Link className="brand" href="/">
+      <Aperture size={42} strokeWidth={1.4} />
+      <span>
+        LensCameo<small>Motion Production</small>
+      </span>
+    </Link>
+  );
+}
+export function Contacts() {
+  return (
+    <div className="contacts">
+      {Object.entries(links).map(([label, url]) => (
+        <a key={url} href={url}>
+          {label === 'Email' ? c.email : label}
+          <ArrowUpRight size={15} />
+        </a>
+      ))}
+    </div>
+  );
+}
+export function Chat() {
+  return (
+    <a className="cta" href={links.WhatsApp}>
+      <svg
+        width="21"
+        height="21"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        aria-hidden="true"
+      >
+        <path d="M3.6 17.3a10 10 0 1 1 3.3 3.2L2 22z" />
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M8 6.5q-3 2.2 1.6 7.3t7.8 2.6q1-1.8.3-2.2l-3-1.4-1.4 1.6q-2.5-1-3.7-3.7L11 9.2 9.7 6.5Z"
+        />
+      </svg>
+      Enquire on WhatsApp
+    </a>
+  );
+}

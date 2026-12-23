@@ -49,7 +49,7 @@ export const siteConfig: SiteConfig = {
   brandName: 'LensCameo',
   brandSubline: 'MOTION PRODUCTION',
   fullBrandName: 'LensCameo Motion Production',
-  siteUrl: '',
+  siteUrl: 'https://www.lenscameo.com',
   locale: 'en_IN',
   defaultDescription:
     'Photography, videography, and cinematography for weddings, family celebrations, car deliveries, documentaries, and brands across Delhi NCR.',
@@ -79,6 +79,7 @@ export const siteConfig: SiteConfig = {
     { label: 'Work', href: '/work' },
     { label: 'Services', href: '/services' },
     { label: 'About', href: '/about' },
+    { label: 'Contact', href: '/contact' },
   ],
   howWeWork: [
     {
@@ -107,3 +108,4 @@ export const siteConfig: SiteConfig = {
     },
   ],
 };
+

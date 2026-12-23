@@ -27,11 +27,11 @@ export interface ContactConfig {
 }
 
 export const contactConfig: ContactConfig = {
-  phone: '',
-  whatsapp: '',
-  email: '',
+  phone: '+917296096397',
+  whatsapp: '917296096397',
+  email: 'ask@lenscameo.com',
   instagramHandle: '',
-  instagramUrl: '',
+  instagramUrl: 'https://www.instagram.com/lenscameo',
   studioAddress: '',
   mapEmbedUrl: '',
   submissionEndpoint: '',
@@ -39,3 +39,4 @@ export const contactConfig: ContactConfig = {
   serviceAreaStatement:
     'We cover Delhi, Gurugram, Noida, Ghaziabad, and Faridabad.',
 };
+
