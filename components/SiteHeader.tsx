@@ -11,6 +11,16 @@ export default function SiteHeader() {
   const header = useRef<HTMLElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   useEffect(() => {
+    if (path !== '/') return;
+    const update = () => {
+      header.current?.toggleAttribute('data-scrolled', window.scrollY > 8);
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    return () => window.removeEventListener('scroll', update);
+  }, [path]);
+
+  useEffect(() => {
     if (!open) return;
     const desktop = window.matchMedia('(min-width: 950px)');
     const close = () => toggle(false);
