@@ -1,3 +1,4 @@
+import type { PortfolioCategory } from './portfolio';
 /**
  * Editable services data for LensCameo Motion Production.
  * Keep descriptions grounded in real moments and deliverables.
@@ -8,7 +9,7 @@ export interface ServiceItem {
   title: string;
   moment: string;
   deliverable: string;
-  workHref: string;
+  category: PortfolioCategory;
   enquiryShootType: string;
 }
 
@@ -41,7 +42,7 @@ export const serviceSections: readonly ServiceSection[] = [
           'From a quiet pre-wedding morning walk in central Delhi to the colour and pace of a haldi, sangeet, or wedding ceremony with both families.',
         deliverable:
           'Enquire for pre-wedding stills, full wedding-day coverage, or selected ceremony coverage shaped as a cohesive gallery.',
-        workHref: '/work?category=weddings-pre-weddings&format=photo',
+        category: 'weddings-pre-weddings',
         enquiryShootType: 'Wedding or Pre-Wedding (Photography)',
       },
       {
@@ -51,7 +52,7 @@ export const serviceSections: readonly ServiceSection[] = [
           'Milestone birthdays, anniversaries, housewarmings, and multi-generational gatherings where grandparents, cousins, and friends share the same table.',
         deliverable:
           'Enquire for candid event photography alongside relaxed family portraits taken before the crowd thins out.',
-        workHref: '/work?category=birthdays-family&format=photo',
+        category: 'birthdays-family',
         enquiryShootType: 'Birthday or Family Event (Photography)',
       },
       {
@@ -61,7 +62,7 @@ export const serviceSections: readonly ServiceSection[] = [
           'The showroom handover, the cloth coming off the bonnet, your family’s reaction beside the car, and the first drive onto the open road.',
         deliverable:
           'Enquire for delivery-day photographs, exterior and interior details, a reveal film, or photographs and film together.',
-        workHref: '/work?category=automotive&format=photo',
+        category: 'automotive',
         enquiryShootType: 'Car Delivery or Automotive (Photography)',
       },
       {
@@ -71,7 +72,7 @@ export const serviceSections: readonly ServiceSection[] = [
           'Individual portraits for founders, artists, authors, and families who want calm, direct photographs without stiff studio poses.',
         deliverable:
           'Enquire for on-location portrait sessions at your home, workplace, or an outdoor setting in Delhi NCR.',
-        workHref: '/work?category=documentaries&format=photo',
+        category: 'portraits',
         enquiryShootType: 'Portrait Session (Photography)',
       },
       {
@@ -81,7 +82,7 @@ export const serviceSections: readonly ServiceSection[] = [
           'A maker’s workshop, a hospitality space opening in Gurugram, or a tactile product line photographed in the setting it belongs in.',
         deliverable:
           'Enquire for product stills, workspace documentation, and editorial imagery planned around your campaign or catalogue.',
-        workHref: '/work?category=brands&format=photo',
+        category: 'brands',
         enquiryShootType: 'Brand or Product Shoot (Photography)',
       },
     ],
@@ -103,7 +104,7 @@ export const serviceSections: readonly ServiceSection[] = [
           'The pause before the ceremony begins, the laughter across a courtyard, and the vows and toasts spoken by people who know you well.',
         deliverable:
           'Enquire for a pre-wedding film, wedding highlight edit, or longer documentary-style wedding film.',
-        workHref: '/work?category=weddings-pre-weddings&format=film',
+        category: 'weddings-pre-weddings',
         enquiryShootType: 'Wedding or Pre-Wedding (Film)',
       },
       {
@@ -113,7 +114,7 @@ export const serviceSections: readonly ServiceSection[] = [
           'Family celebrations, launches, panel evenings, and community gatherings where the energy builds room by room.',
         deliverable:
           'Enquire for a concise event highlight film capturing speakers, reactions, and the atmosphere of the venue.',
-        workHref: '/work?category=birthdays-family',
+        category: 'birthdays-family',
         enquiryShootType: 'Event Highlights (Film)',
       },
       {
@@ -123,7 +124,7 @@ export const serviceSections: readonly ServiceSection[] = [
           'The keys changing hands, the first start-up sound, your parents seeing the car in person, and that quiet drive home from the showroom.',
         deliverable:
           'Enquire for a car-delivery reveal film on its own, or pair it with delivery-day still photography.',
-        workHref: '/work?category=automotive&format=film',
+        category: 'automotive',
         enquiryShootType: 'Car-Delivery Reveal (Film)',
       },
       {
@@ -133,7 +134,7 @@ export const serviceSections: readonly ServiceSection[] = [
           'Stories of craft, neighbourhoods, founders, and public initiatives told directly through the people living the work every day.',
         deliverable:
           'Enquire for sit-down interviews, observational documentary filming, and edited short-form documentary pieces.',
-        workHref: '/work?category=documentaries&format=film',
+        category: 'documentaries',
         enquiryShootType: 'Documentary or Interview (Film)',
       },
       {
@@ -143,7 +144,7 @@ export const serviceSections: readonly ServiceSection[] = [
           'Introducing a new studio, showing how a product is actually built, or letting a leadership team speak plainly to their audience.',
         deliverable:
           'Enquire for a primary brand film planned around a written brief, location schedule, and clear interview structure.',
-        workHref: '/work?category=brands&format=film',
+        category: 'brands',
         enquiryShootType: 'Brand Film',
       },
       {
@@ -153,7 +154,7 @@ export const serviceSections: readonly ServiceSection[] = [
           'Vertical cuts built for Instagram Reels or campaign rollouts without losing the framing, sound clarity, or pacing of a proper shoot.',
         deliverable:
           'Enquire for vertical short-form edits shot specifically for mobile viewing or adapted from a wider production.',
-        workHref: '/work?category=brands&format=film',
+        category: 'social-videos',
         enquiryShootType: 'Short-Form Social Video',
       },
     ],

@@ -1,3 +1,5 @@
+import Link from 'next/link';
+import { Phone, MessageCircle, CalendarDays } from 'lucide-react';
 import { Cormorant_Garamond, Plus_Jakarta_Sans } from 'next/font/google';
 import { siteConfig as site } from '@/data/siteConfig';
 import { contactConfig } from '@/data/contact';
@@ -18,15 +20,20 @@ const sans = Plus_Jakarta_Sans({
 });
 export const metadata = {
   title: {
-    default: 'LensCameo Motion Production | Photography & Film in Delhi NCR',
-    template: '%s | LensCameo Motion Production',
+    default: 'Photography & Film in Delhi NCR | LensCameo',
+    template: '%s | LensCameo',
   },
   description: site.defaultDescription,
+  icons: {
+    icon: [{ url: '/favicon.svg', type: 'image/svg+xml', sizes: 'any' }],
+    apple: '/apple-touch-icon.png',
+  },
   metadataBase: new URL(site.siteUrl),
 };
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'LocalBusiness',
+  '@id': site.siteUrl + '/#studio',
   name: site.fullBrandName,
   logo: site.siteUrl + '/lenscameo.png',
   url: site.siteUrl,
@@ -34,7 +41,7 @@ const schema = {
   areaServed: contactConfig.serviceAreas,
   email: contactConfig.email,
   telephone: contactConfig.phone,
-  sameAs: Object.values(links).slice(2),
+  sameAs: [links.Instagram, links.Facebook, links.LinkedIn],
 };
 export default function RootLayout({
   children,
@@ -42,7 +49,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en-IN" className={serif.variable + ' ' + sans.variable}>
+    // Browser extensions may add attributes to the document root before React loads.
+    <html
+      lang="en-IN"
+      className={serif.variable + ' ' + sans.variable}
+      suppressHydrationWarning
+    >
       <body>
         <a href="#main" className="skip">
           Skip to content
@@ -55,8 +67,27 @@ export default function RootLayout({
         <main id="main">{children}</main>
         <footer>
           <Brand full />
+          <div className="footer-links">
+            <Link href="/services">Services</Link>
+            <Link href="/faq">FAQ</Link>
+            <Link href="/privacy">Privacy</Link>
+          </div>
           <Contacts />
         </footer>
+        <aside className="quick" aria-label="Quick enquiry">
+          <a href={'tel:' + contactConfig.phone}>
+            <Phone />
+            Call
+          </a>
+          <a href={links.WhatsApp}>
+            <MessageCircle />
+            WhatsApp
+          </a>
+          <Link href="/contact#enquiry">
+            <CalendarDays />
+            Check date
+          </Link>
+        </aside>
       </body>
     </html>
   );

@@ -2,8 +2,8 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight } from 'lucide-react';
-import { Brand } from './Studio';
+import { ArrowUpRight, Share2 } from 'lucide-react';
+import { Brand, Contacts } from './Studio';
 import { siteConfig } from '@/data/siteConfig';
 export default function SiteHeader() {
   const path = usePathname();
@@ -50,7 +50,11 @@ export default function SiteHeader() {
       >
         <span aria-hidden="true" />
       </button>
-      <nav id="site-navigation" aria-label="Main" className={open ? 'open' : ''}>
+      <nav
+        id="site-navigation"
+        aria-label="Main"
+        className={open ? 'open' : ''}
+      >
         {siteConfig.navItems.map(({ href, label }) => (
           <Link
             key={href}
@@ -61,7 +65,20 @@ export default function SiteHeader() {
             {label}
           </Link>
         ))}
+        <div className="mobile-social">
+          <Contacts />
+        </div>
       </nav>
+      <button
+        className="social-trigger"
+        aria-label="Contact and social links"
+        popoverTarget="social-panel"
+      >
+        <Share2 size={18} />
+      </button>
+      <div id="social-panel" popover="auto">
+        <Contacts />
+      </div>
       <Link href="/contact" className="outline" onClick={() => toggle(false)}>
         Let’s talk <ArrowUpRight size={18} />
       </Link>

@@ -1,14 +1,15 @@
+import { Breadcrumbs } from '@/components/SearchContent';
+import { buildPageMetadata } from '@/lib/seo';
+import { mainPages } from '@/data/pages';
 import Image from 'next/image';
 import { Chat } from '@/components/Studio';
-export const metadata = {
-  title: 'About',
-  description:
-    'Meet LensCameo Motion Production, a photography and film studio serving Delhi, Gurugram, Noida, Ghaziabad and Faridabad.',
-};
+
+export const metadata = buildPageMetadata(mainPages.about);
 export default function About() {
   return (
     <section className="wrap split">
       <div>
+        <Breadcrumbs path="/about" name="About" />
         <div className="eyebrow">Motion Production</div>
         <h1>About LensCameo</h1>
         <p>
@@ -27,7 +28,7 @@ export default function About() {
         <Chat />
       </div>
       <Image
-        src="/images/editorial/about-studio.jpg"
+        src="/images/editorial/about-studio.webp"
         width={900}
         height={960}
         sizes="(min-width:800px) 45vw,100vw"

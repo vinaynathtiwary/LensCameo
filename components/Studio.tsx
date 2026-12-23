@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowUpRight } from 'lucide-react';
+import { Instagram, Facebook, Linkedin, Mail } from 'lucide-react';
 import { contactConfig as c } from '@/data/contact';
 export const links = {
   WhatsApp: 'https://wa.me/' + c.whatsapp,
@@ -25,7 +25,13 @@ export function Brand({ full = false }: { full?: boolean }) {
   return (
     <Link className="brand" href="/">
       <span className="brand-mark">
-        <Image src="/lenscameo.png" alt="" width={100} height={100} loading="eager" />
+        <Image
+          src="/lenscameo.png"
+          alt=""
+          width={100}
+          height={100}
+          loading="eager"
+        />
       </span>
       <span>
         LensCameo<small>Motion Production</small>
@@ -33,37 +39,51 @@ export function Brand({ full = false }: { full?: boolean }) {
     </Link>
   );
 }
+function WhatsAppIcon({ size = 21 }: { size?: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      aria-hidden="true"
+    >
+      <path d="M3.6 17.3a10 10 0 1 1 3.3 3.2L2 22z" />
+      <path
+        fill="currentColor"
+        stroke="none"
+        d="M8 6.5q-3 2.2 1.6 7.3t7.8 2.6q1-1.8.3-2.2l-3-1.4-1.4 1.6q-2.5-1-3.7-3.7L11 9.2 9.7 6.5Z"
+      />
+    </svg>
+  );
+}
+const icons = {
+  Instagram,
+  Facebook,
+  LinkedIn: Linkedin,
+  Email: Mail,
+  WhatsApp: WhatsAppIcon,
+};
 export function Contacts() {
   return (
     <div className="contacts">
-      {Object.entries(links).map(([label, url]) => (
-        <a key={url} href={url}>
-          {label === 'Email' ? c.email : label}
-          <ArrowUpRight size={15} />
-        </a>
-      ))}
+      {(Object.keys(icons) as (keyof typeof icons)[]).map((label) => {
+        const Icon = icons[label];
+        return (
+          <a key={label} href={links[label]} aria-label={label} title={label}>
+            <Icon aria-hidden="true" size={20} />
+          </a>
+        );
+      })}
     </div>
   );
 }
 export function Chat() {
   return (
     <a className="cta" href={links.WhatsApp}>
-      <svg
-        width="21"
-        height="21"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        aria-hidden="true"
-      >
-        <path d="M3.6 17.3a10 10 0 1 1 3.3 3.2L2 22z" />
-        <path
-          fill="currentColor"
-          stroke="none"
-          d="M8 6.5q-3 2.2 1.6 7.3t7.8 2.6q1-1.8.3-2.2l-3-1.4-1.4 1.6q-2.5-1-3.7-3.7L11 9.2 9.7 6.5Z"
-        />
-      </svg>
+      <WhatsAppIcon />
       Enquire on WhatsApp
     </a>
   );

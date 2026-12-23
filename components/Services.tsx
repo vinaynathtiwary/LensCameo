@@ -1,5 +1,7 @@
 'use client';
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
+import { portfolioPath } from '@/data/collections';
 import { serviceSections } from '@/data/services';
 import { links } from './Studio';
 import { ArrowUpRight } from 'lucide-react';
@@ -42,7 +44,15 @@ export default function Services() {
           <article key={item.id} className={i === focus ? 'chosen' : ''}>
             <h3>{item.title}</h3>
             <p>{item.moment}</p>
+            <Link
+              className="portfolio-link"
+              aria-label={item.title + ' portfolio'}
+              href={portfolioPath(item.category, tab ? 'film' : 'photo')}
+            >
+              View portfolio <ArrowUpRight size={16} />
+            </Link>
             <a
+              className="direct"
               href={
                 links.WhatsApp +
                 '?text=' +
