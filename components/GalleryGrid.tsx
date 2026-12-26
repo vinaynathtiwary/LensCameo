@@ -1,6 +1,6 @@
 'use client';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import Image from 'next/image';
+import { getCategoryLabel } from '@/lib/portfolio';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import type { PortfolioProject } from '@/data/portfolio';
@@ -36,20 +36,15 @@ export default function GalleryGrid({
               <FilmTile project={p} open={() => open(p)} />
             ) : (
               <button className="thumbnail photo" onClick={() => open(p)}>
-                <Image
-                  src={p.coverImage}
-                  alt={p.coverAlt}
-                  fill
-                  sizes="(min-width:800px) 33vw,100vw"
-                />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={p.coverImage.replace('.webp','-small.webp')} alt={p.coverAlt} loading="lazy" />
                 <span>{p.title}</span>
               </button>
             )}
-            {p.story && p.story.length > 1 && (
+            <p>{[getCategoryLabel(p.category), p.format, p.location].filter(Boolean).join(" · ")}</p>
               <Link href={'/work/' + p.id}>
-                View story <ArrowRight size={16} />
+                View project <ArrowRight size={16} />
               </Link>
-            )}
           </motion.article>
         ))}
       </AnimatePresence>

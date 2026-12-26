@@ -13,3 +13,5 @@ export default function robots(): MetadataRoute.Robots {
     ...(hasRealDomain ? { sitemap: `${base}/sitemap.xml` } : {}),
   };
 }
+
+export const dynamic = 'force-static';

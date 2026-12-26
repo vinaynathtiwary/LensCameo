@@ -42,3 +42,8 @@ export default async function Page(props: Props) {
     </section>
   );
 }
+
+export const dynamicParams = false;
+export function generateStaticParams() {
+  return cityPages.map(p => ({ city: p.city.toLowerCase() }));
+}

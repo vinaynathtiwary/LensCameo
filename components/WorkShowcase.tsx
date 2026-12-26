@@ -3,36 +3,35 @@ import { useState, useRef } from 'react';
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import { X, ArrowLeft, ArrowRight, Camera, Clapperboard } from 'lucide-react';
-import { portfolioCategories, type PortfolioProject } from '@/data/portfolio';
-import { parseVideoUrl } from '@/lib/portfolio';
+import { type PortfolioProject } from '@/data/portfolio';
 import Categories from './Categories';
+import Link from 'next/link';
+import { portfolios } from '@/data/collections';
+import { siteConfig } from '@/data/siteConfig';
+import { getCategoryLabel, parseVideoUrl } from '@/lib/portfolio';
 import Comparison from './Comparison';
 import { links } from './Studio';
 
 const GalleryGrid = dynamic(() => import('./GalleryGrid'));
 export default function WorkShowcase({
   projects,
+  format = "photo",
   featured = false,
   collection = false,
+  sequence = false,
 }: {
   projects: PortfolioProject[];
+  format?: 'photo' | 'film';
   featured?: boolean;
   collection?: boolean;
+  sequence?: boolean;
 }) {
-  const [category, choose] = useState('all');
-  const [format, setFormat] = useState<'photo' | 'film'>(
-    projects.some((p) => p.format === 'photo') || !projects.length
-      ? 'photo'
-      : 'film',
-  );
+  const [failed, fail] = useState(false);
   const [current, select] = useState<PortfolioProject>();
   const [frame, setFrame] = useState(0);
   const start = useRef<{ x: number; y: number } | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
-  const available = projects.filter((p) => featured || format === p.format);
-  const filtered = available.filter(
-    (p) => category === 'all' || category === p.category,
-  );
+  const filtered = projects.filter(p => featured || collection || format === p.format);
   const pair =
     !featured &&
     filtered.find((p) => p.comparison?.original.src && p.comparison.edited.src)
@@ -40,12 +39,14 @@ export default function WorkShowcase({
   const photos = current?.format === 'photo' ? current.galleryImages : [],
     video = parseVideoUrl(current?.videoUrl);
   function move(delta: number) {
+    fail(false);
     if (photos.length)
       setFrame((i) => (i + delta + photos.length) % photos.length);
   }
-  function open(p: PortfolioProject) {
+  function open(p: PortfolioProject, index = 0) {
+    fail(false);
     select(p);
-    setFrame(0);
+    setFrame(index);
     dialog.current?.showModal();
   }
   return (
@@ -54,14 +55,7 @@ export default function WorkShowcase({
         <div className="filters">
           <div role="group" aria-label="Gallery format" className="switch">
             {(['photo', 'film'] as const).map((f) => (
-              <button
-                key={f}
-                aria-pressed={format === f}
-                onClick={() => {
-                  setFormat(f);
-                  choose('all');
-                }}
-              >
+              <Link key={f} href={'/work/' + f} aria-current={format === f ? 'page' : undefined}>
                 {f === 'photo' ? (
                   <>
                     <Camera size={18} />
@@ -73,42 +67,38 @@ export default function WorkShowcase({
                     Film
                   </>
                 )}
-              </button>
+              </Link>
             ))}
           </div>
-          {available.length > 0 && (
-            <select
-              aria-label="Category"
-              value={category}
-              onChange={(e) => choose(e.target.value)}
-            >
-              {portfolioCategories
-                .filter(
-                  (c) =>
-                    c.slug === 'all' ||
-                    available.some((p) => p.category === c.slug),
-                )
-                .map((c) => (
-                  <option key={c.slug} value={c.slug}>
-                    {c.label}
-                  </option>
-                ))}
-            </select>
-          )}
+          <div className="service-links" aria-label="Categories">
+            {portfolios.filter(c => c.format === format && (filtered.length || !c.tile)).map(c =>
+              <Link key={c.path} href={c.path}>{c.title}</Link>
+            )}
+          </div>
         </div>
       )}
-      {!collection && !available.length && (
+      {!collection && !featured && !filtered.length && (
         <>
-          <p aria-live="polite">
-            Choose a category to explore the {format} portfolio.
-          </p>
-          <Categories format={format} />
+        <p>Choose a category to request {format} samples, or <Link href="/contact">contact the studio</Link> to discuss your shoot.</p>
+        <Categories format={format} />
         </>
       )}
-      {filtered.length > 0 && (
+      {sequence && filtered[0]?.galleryImages.map((frame, i) => (
+        <figure key={frame.src}>
+          <button type="button" onClick={() => open(filtered[0], i)}
+            aria-label={'Enlarge photo ' + (i + 1) + ' — ' + frame.alt}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={frame.src} alt={frame.alt} width={frame.width} height={frame.height}
+              srcSet={frame.srcSet} sizes="(min-width: 1250px) 1100px, 88vw"
+              loading={i ? 'lazy' : 'eager'} />
+          </button>
+          <figcaption>{frame.caption}</figcaption>
+        </figure>
+      ))}
+      {!sequence && filtered.length > 0 && (
         <GalleryGrid
           projects={filtered}
-          filterKey={format + category}
+          filterKey={format}
           open={open}
         />
       )}
@@ -154,12 +144,16 @@ export default function WorkShowcase({
                   move(dx < 0 ? 1 : -1);
               }}
             >
-              <Image
+              {failed ? (
+                <p role="alert">Photo unavailable. <button onClick={() => fail(false)}>Retry</button></p>
+              ) : <Image
+                key={frame}
+                onError={() => fail(true)}
                 src={photos[frame]?.src || current.coverImage}
                 alt={photos[frame]?.alt || current.coverAlt}
                 fill
                 sizes="100vw"
-              />
+              />}
             </div>
           ) : video.kind === 'embed' ? (
             <iframe
@@ -168,9 +162,14 @@ export default function WorkShowcase({
               allow="autoplay; fullscreen"
             />
           ) : video.kind === 'file' ? (
-            <video src={video.src} controls autoPlay playsInline />
+            failed ? <p>Film unavailable. <button onClick={() => fail(false)}>Retry</button></p> :
+            <video src={video.src} poster={current.videoPoster} controls playsInline autoPlay onError={() => fail(true)}>
+              {current.captions && <track kind="captions" src={current.captions} label="Captions" default />}
+            </video>
           ) : null)}
         <div className="viewer-bar">
+          {photos[frame]?.caption && <span aria-live="polite">{photos[frame].caption}</span>}
+          {current && !sequence && <a href={'/work/' + current.id}>View project</a>}
           {photos.length > 1 && (
             <div>
               <button aria-label="Previous" onClick={() => move(-1)}>
@@ -194,7 +193,8 @@ export default function WorkShowcase({
                   'Hello LensCameo, I’m interested in the style of ' +
                     current.title +
                     (photos.length ? ' (photo ' + (frame + 1) + ')' : '') +
-                    '.',
+                    ' · ' + getCategoryLabel(current.category) + ' · ' + current.format +
+                    '\n' + siteConfig.siteUrl + '/work/' + current.id + '\nCould you share availability and pricing?',
                 )
               }
             >

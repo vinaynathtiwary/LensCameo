@@ -12,7 +12,7 @@ export default function Work() {
       <div className="eyebrow">Photography & Film</div>
       <h1>Our work</h1>
       <Videos projects={published} />
-      <WorkShowcase projects={published} />
+      <WorkShowcase projects={published} format={published.length && published.every(p => p.format === 'film') ? 'film' : 'photo'} />
     </section>
   );
 }

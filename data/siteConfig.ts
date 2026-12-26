@@ -55,7 +55,7 @@ export const siteConfig: SiteConfig = {
     'Photography, videography, and cinematography for weddings, family celebrations, car deliveries, documentaries, and brands across Delhi NCR.',
   heroStyle: 'split',
   logo: {
-    src: '',
+    src: '/LensCameo-Studio.svg',
     alt: 'LensCameo Motion Production',
     width: 140,
     height: 44,
@@ -103,7 +103,7 @@ export const siteConfig: SiteConfig = {
     {
       stepNumber: '04',
       title: 'Preview',
-      description: 'See the first edit and share your feedback.',
+      description: 'Ask whether a preview is included and how to share feedback.',
     },
     {
       stepNumber: '05',

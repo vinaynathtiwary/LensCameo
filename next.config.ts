@@ -5,8 +5,8 @@ const nextConfig: NextConfig = {
   typescript: {
     ignoreBuildErrors: false,
   },
-  images: {formats:['image/avif', 'image/webp']},
-  output: 'standalone',
+  images: {unoptimized: true},
+  output: 'export',
   transpilePackages: ['motion'],
   turbopack: {},
   webpack: (config, {dev}) => {

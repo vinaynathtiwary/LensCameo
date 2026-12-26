@@ -37,6 +37,7 @@ export default async function Page(props: Props) {
       <p>
         {s.intro} {s.brief}
       </p>
+      <p><Link href={s.portfolio}>View portfolio →</Link></p>
       <a
         className="cta"
         href={
@@ -55,14 +56,14 @@ export default async function Page(props: Props) {
       <p>{s.body}</p>
       <h2>Booking questions</h2>
       <Questions subject={s.name.toLowerCase()} />
-      <Link href={s.portfolio}>View portfolio →</Link>
+
       {s.slug === 'brand-documentary-films' && (
         <>
           {' '}
           · <Link href="/work/documentaries/film">Documentary films →</Link>
         </>
       )}{' '}
-      · <Link href="/contact">Check your date →</Link>
+      · <Link href={'/contact#' + s.portfolio}>Check your date →</Link>
     </section>
   );
 }

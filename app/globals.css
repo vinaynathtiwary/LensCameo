@@ -88,8 +88,10 @@ header {
   margin-bottom: calc(-1 * var(--header-height));
   border-bottom: 1px solid #ffffff26;
 }
-.overlay:not([data-scrolled]) {
-  background: transparent;
+@media (min-width: 950px) {
+  .overlay:not([data-scrolled]) {
+    background: transparent;
+  }
 }
 .brand {
   gap: 9px;
@@ -120,10 +122,12 @@ em,
   position: absolute;
   width: 200%;
   height: auto;
-  left: -49%;
-  top: -27%;
+  left: -50%;
+  top: -25%;
 }
 .full-logo img {
+  width: clamp(128px, 18vw, 180px);
+  height: auto;
   display: block;
 }
 .brand small {
@@ -207,11 +211,10 @@ nav [aria-current]:after {
   }
 }
 @media (width < 950px) {
-  header:has(nav.open) {
-    background: var(--ink);
-  }
   nav.open {
-    padding: 0 var(--edge) 22px;
+    padding: 0 var(--edge) calc(22px + env(safe-area-inset-bottom));
+    overscroll-behavior: contain;
+    max-height: calc(100vh - var(--header-height));
     max-height: calc(100dvh - var(--header-height));
     overflow-y: auto;
     box-shadow: 0 18px 36px #10091045;
@@ -233,6 +236,27 @@ nav [aria-current]:after {
     height: 7px;
     border-radius: 50%;
   }
+}
+@media (width < 950px) and (prefers-reduced-motion: no-preference) {
+  nav.open {
+    animation: menu-reveal 260ms cubic-bezier(.22, 1, .36, 1);
+  }
+  nav.open > * {
+    animation: menu-item 200ms ease-out backwards;
+  }
+  nav.open > :nth-child(2) { animation-delay: 25ms; }
+  nav.open > :nth-child(3) { animation-delay: 50ms; }
+  nav.open > :nth-child(4) { animation-delay: 75ms; }
+  nav.open > :nth-child(5) { animation-delay: 100ms; }
+  nav.open > .mobile-social { animation-delay: 125ms; }
+}
+@keyframes menu-reveal {
+  from { clip-path: inset(0 0 100%); }
+  to { clip-path: inset(0); }
+}
+@keyframes menu-item {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 .outline {
   border: 1px solid #ffffff8a;
@@ -679,10 +703,10 @@ iframe {
   }
 }
 
+@media (max-width: 440px) {
+  .outline { display: none; }
+}
 @media (max-width: 370px) {
-  .outline {
-    display: none;
-  }
   .hero h1 {
     font-size: 17vw;
   }
@@ -849,7 +873,7 @@ fieldset select {
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   pointer-events: none;
 }
 .thumbnail span {
@@ -903,9 +927,7 @@ dialog[open] {
 
 /* Keep captions visible by default, including on hybrid touch devices. */
 @media (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) {
-  .photo:not(:hover, :focus) span {
-    opacity: 0;
-  }
+
   @media (prefers-reduced-motion: no-preference) {
     .photo span {
       transition: opacity 160ms ease-out;
@@ -1006,7 +1028,7 @@ dialog iframe {
   overflow: hidden;
 }
 .compare img,
-.story img {
+.story figure img {
   display: block;
   width: 100%;
   height: auto;
@@ -1266,4 +1288,28 @@ footer {
   .collection-sample {
     grid-template-columns: 1fr 1fr;
   }
+}
+
+.draft { white-space: pre-wrap; overflow-wrap: anywhere; }
+#enquiry p a, .reading p a, .filters + p a { text-decoration: underline; }
+.story .thumbnail img { height: 100%; object-fit: contain; }
+.story .viewer-bar a, .viewer-bar a:not(.cta) { text-decoration: underline; }
+.viewer-bar > span { overflow-wrap: anywhere; max-height: 15dvh; overflow: auto; }
+.filters .service-links { margin: 0; }
+.collection h1, .story h1 { overflow-wrap: anywhere; }
+
+.grid.cards[hidden], fieldset[hidden] { display: none; }
+.cards .direct { margin-right: 16px; }
+
+.story > video { display: block; margin: 28px auto; width: 100%; max-height: 75dvh; background: var(--ink); }
+.story figure button { width: 100%; cursor: zoom-in; }
+.story figure:focus-within { outline: 3px solid var(--rose); outline-offset: 4px; }
+.tiles span { overflow-wrap: anywhere; }
+@media (max-width: 420px) { .tiles { grid-template-columns: 1fr; } .tiles a { aspect-ratio: 2; } }
+
+html { scroll-padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
+@media (max-width: 949px) {
+  .form-buttons { padding-right: 54px; }
+  .form-buttons .cta { margin-left: 0; max-width: 100%; }
+  body:has(#enquiry:focus-within) .floating-whatsapp { visibility: hidden; }
 }

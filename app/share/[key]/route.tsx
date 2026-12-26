@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element -- ImageResponse renders embedded images outside the browser. */
+import sharp from 'sharp';
 import { ImageResponse } from 'next/og';
 import { readFile } from 'node:fs/promises';
 import { pages, imageKey } from '@/data/pages';
@@ -16,7 +17,7 @@ export async function GET(
   if (!page) return new Response(null, { status: 404 });
   const [photo, logo] = await Promise.all([
     readFile('public/images/editorial/' + page.image + '.jpg'),
-    readFile('public/apple-touch-icon.png'),
+    sharp('public/LensCameo-Studio.svg').resize(152).png().toBuffer(),
   ]);
   return new ImageResponse(
     <div

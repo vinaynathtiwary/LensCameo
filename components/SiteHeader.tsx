@@ -69,7 +69,7 @@ export default function SiteHeader() {
           <Link
             key={href}
             href={href}
-            aria-current={path === href ? 'page' : undefined}
+            aria-current={path === href ? 'page' : path.startsWith(href + '/') ? 'location' : undefined}
             onClick={() => toggle(false)}
           >
             {label}

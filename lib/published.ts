@@ -1,27 +1,13 @@
-import { portfolioProjects } from '@/data/portfolio';
-import { parseVideoUrl } from './portfolio';
-const approved = portfolioProjects.filter(
-  (p) =>
-    !p.isPreview &&
-    p.coverImage &&
-    (p.format === 'photo' || parseVideoUrl(p.videoUrl).kind !== 'none'),
-);
+import approved from '@/data/approved.json';
+import type { PortfolioProject } from '@/data/portfolio';
+import { portfolios } from '@/data/collections';
 
-export const published = approved.map((project) => {
-  const item = { ...project };
-  delete item.review;
-  if (
-    !item.story ||
-    item.story.length < 2 ||
-    !item.story.every((frame) => frame.src && frame.alt)
-  )
-    delete item.story;
-  return item;
-});
-export const stories = published.filter((p) => p.story);
-
-export const reviews = approved.flatMap(({ review: r }) =>
-  r?.permissionGranted === true && r.quote.trim() && r.photo?.src && r.photo.alt
-    ? [r]
-    : [],
+export const published = approved as PortfolioProject[];
+for (const project of published) {
+  if (!portfolios.some(p => p.slug === project.category && p.format === project.format))
+    throw new Error('Unsupported portfolio category or format for ' + project.id);
+}
+export const stories = published;
+export const reviews = published.flatMap(p =>
+  p.review?.permissionGranted ? [p.review] : [],
 );

@@ -1,6 +1,7 @@
 import { Breadcrumbs } from '@/components/SearchContent';
 import { buildPageMetadata } from '@/lib/seo';
 import { mainPages } from '@/data/pages';
+import { contactConfig } from '@/data/contact';
 import ContactWorkspace from '@/components/ContactWorkspace';
 import { Contacts } from '@/components/Studio';
 
@@ -16,7 +17,10 @@ export default function Contact() {
           Tell us what you’re planning. You can review your enquiry in WhatsApp
           before sending it.
         </p>
+        <p><a href={'tel:' + contactConfig.phone}>{contactConfig.phone}</a><br />
+          <a href={'mailto:' + contactConfig.email}>{contactConfig.email}</a></p>
         <Contacts />
+        <noscript><style>{'#enquiry { display:none }'}</style>Call, email or use the WhatsApp link above.</noscript>
       </div>
       <ContactWorkspace />
     </section>

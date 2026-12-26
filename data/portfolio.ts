@@ -1,17 +1,3 @@
-/**
- * Single editable portfolio collection for LensCameo Motion Production.
- *
- * Currently displays bespoke editorial artwork graphics as clearly labelled preview slots
- * so no stock or AI photography is misrepresented as a commissioned client shoot.
- *
- * Replace each entry with your commissioned assets:
- * - coverImage: path in /public/images/... (e.g. "/images/mehta-wedding-cover.jpg")
- * - galleryImages: array of { src, alt, caption } for photography projects
- * - videoUrl: YouTube URL, Vimeo URL, or direct .mp4 path for film projects
- * - videoPoster: still frame shown before the visitor clicks play
- * - isPreview: set to false once real commissioned media is added
- */
-
 export type PortfolioCategory =
   | 'weddings-pre-weddings'
   | 'birthdays-family'
@@ -27,6 +13,9 @@ export interface GalleryImage {
   src: string;
   alt: string;
   caption: string;
+  srcSet?: string;
+  width?: number;
+  height?: number;
   aspectClass?: string;
 }
 
@@ -44,6 +33,8 @@ export interface PortfolioProject {
   summary: string;
   galleryImages: GalleryImage[];
   videoUrl: string;
+  captions?: string;
+  duration?: string;
   uploadDate?: string;
   videoPoster: string;
   featured: boolean;
@@ -82,6 +73,7 @@ export const formatFilters: readonly {
   { slug: 'film', label: 'Films' },
 ];
 
+// Legacy artwork fixtures for filter tests only. Public work comes from portfolio/projects.json.
 export const portfolioProjects: PortfolioProject[] = [
   {
     id: 'wedding-courtyard-series',

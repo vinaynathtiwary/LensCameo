@@ -14,3 +14,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...stories.map((s) => '/work/' + s.id),
   ].map((path) => ({ url: absolute(path) }));
 }
+
+export const dynamic = 'force-static';

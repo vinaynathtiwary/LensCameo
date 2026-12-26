@@ -10,13 +10,12 @@ export default function Page() {
       <h1>Privacy & enquiries</h1>
       <h2>What you enter</h2>
       <p>
-        The enquiry form asks for your shoot type, name and phone number. Your
-        preferred date and location are optional. These details help LensCameo
+        The enquiry form asks for your shoot type and coverage. Name, phone, date, location and extra details are optional. These details help LensCameo
         discuss your shoot and check availability.
       </p>
       <h2>What happens when you continue</h2>
       <p>
-        The form creates a WhatsApp link containing your answers. Opening the
+        The form creates a WhatsApp link with your answers encoded in its URL. Opening the
         link passes those details to WhatsApp and may leave them in your browser
         history. The form does not submit a separate copy to this website’s
         server.
@@ -34,7 +33,7 @@ export default function Page() {
       <h2>Questions about your information</h2>
       <p>
         For questions about an enquiry, including requests to correct or remove
-        details you shared, email{' '}
+        details you shared or images of you on this site, email{' '}
         <a href={'mailto:' + contactConfig.email}>{contactConfig.email}</a>.
       </p>
     </section>

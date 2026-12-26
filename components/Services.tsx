@@ -2,25 +2,20 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { portfolioPath } from '@/data/collections';
+import { services } from '@/data/pages';
 import { serviceSections } from '@/data/services';
 import { links } from './Studio';
 import { ArrowUpRight } from 'lucide-react';
 export default function Services() {
   const [tab, set] = useState(0);
-  const [focus, mark] = useState(-1);
+  const [focus, mark] = useState('');
   useEffect(() => {
     const hash = location.hash.slice(1);
-    const index = [
-      'weddings-pre-weddings',
-      'birthdays-family',
-      'automotive',
-      'documentaries',
-      'brands',
-    ].indexOf(hash);
+    const index = serviceSections.findIndex(section => section.items.some(i => i.category === hash));
     if (index >= 0)
       requestAnimationFrame(() => {
-        set(index === 3 ? 1 : 0);
-        mark(index);
+        set(index);
+        mark(hash);
       });
   }, []);
   return (
@@ -32,25 +27,30 @@ export default function Services() {
             aria-pressed={tab === i}
             onClick={() => {
               set(i);
-              mark(-1);
+              mark('');
             }}
           >
             {name}
           </button>
         ))}
       </div>
-      <div className="grid cards">
-        {serviceSections[tab].items.map((item, i) => (
-          <article key={item.id} className={i === focus ? 'chosen' : ''}>
+      {serviceSections.map((section, index) => (
+      <div key={section.id} className="grid cards" hidden={tab !== index}>
+        {section.items.map(item => (
+          <article key={item.id} className={item.category === focus ? 'chosen' : ''}>
             <h3>{item.title}</h3>
             <p>{item.moment}</p>
             <Link
               className="portfolio-link"
               aria-label={item.title + ' portfolio'}
-              href={portfolioPath(item.category, tab ? 'film' : 'photo')}
+              href={portfolioPath(item.category, index ? 'film' : 'photo')}
             >
               View portfolio <ArrowUpRight size={16} />
             </Link>
+            {services.filter(s => s.portfolio === portfolioPath(item.category, index ? 'film' : 'photo') ||
+              (item.category === 'documentaries' && s.slug === 'brand-documentary-films') ||
+              (item.category === 'automotive' && s.slug === 'car-delivery-shoot')
+            ).map(s => <Link key={s.slug} className="direct" href={'/services/' + s.slug}>{s.name} details</Link>)}
             <a
               className="direct"
               href={
@@ -66,6 +66,8 @@ export default function Services() {
           </article>
         ))}
       </div>
+      ))}
+      <noscript><style>{".grid.cards[hidden] { display: grid !important }"}</style></noscript>
     </>
   );
 }

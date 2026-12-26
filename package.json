@@ -3,9 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
+    "dev": "node portfolio/build.mjs && next dev",
+    "build": "node portfolio/build.mjs && next build --webpack && node portfolio/build.mjs --export",
+    "icons": "node portfolio/icons.mjs",
+    "check:static": "node portfolio/check.mjs",
     "lint": "eslint .",
     "clean": "next clean"
   },

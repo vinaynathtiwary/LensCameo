@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { Videos } from '@/components/SearchContent';
 import { buildPageMetadata } from '@/lib/seo';
 import { mainPages } from '@/data/pages';
@@ -15,16 +16,16 @@ export default function Home() {
     <>
       <Hero />
       <Videos projects={featured} />
-      <section className="wrap" id="categories">
-        <h2>What we shoot</h2>
-        <Categories />
-      </section>
       {featured.length > 0 && (
         <section className="wrap">
           <h2>Featured work</h2>
           <WorkShowcase projects={featured} featured />
         </section>
       )}
+      <section className="wrap" id="categories">
+        <h2>What we shoot</h2>
+        <Categories projects={published} />
+      </section>
       <section className="wrap steps">
         <h2>How booking works</h2>
         <div className="timeline">
@@ -62,6 +63,7 @@ export default function Home() {
       <section className="wrap closing">
         <h2>Have a shoot in mind?</h2>
         <Chat />
+        <div className="service-links"><Link href="/contact">Check availability</Link><Link href="/work">Explore work</Link></div>
       </section>
     </>
   );
