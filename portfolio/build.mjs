@@ -16,7 +16,7 @@ for (const p of projects) {
     throw Error('Invalid or duplicate project ID ' + id);
   ids.add(id);
   const dir = '/portfolio/' + id;
-  if (exporting) await fs.mkdir('out' + dir, {recursive:true});
+  await fs.mkdir('public' + dir, {recursive:true});
   async function source(file, extension) {
     if (!/^[a-z0-9_-]+[.][a-z0-9]+$/.test(file) || !extension.test(file))
       throw Error('Invalid media filename for ' + id);
@@ -31,11 +31,11 @@ for (const p of projects) {
     const {width, height, orientation} = await input.metadata();
     const rotated = orientation >= 5;
     const src = dir + '/' + name + '.webp';
-    if (exporting) {
+    {
       await input.clone().resize({width:2048,height:2048,fit:'inside',withoutEnlargement:true})
-        .webp({quality:86}).toFile('out' + src);
+        .webp({quality:86}).toFile('public' + src);
       await input.resize({width:800,withoutEnlargement:true}).webp({quality:80})
-        .toFile('out' + dir + '/' + name + '-small.webp');
+        .toFile('public' + dir + '/' + name + '-small.webp');
     }
     const w = rotated ? height : width;
     const large = Math.round(w * Math.min(1, 2048 / Math.max(width, height)));
@@ -52,7 +52,7 @@ for (const p of projects) {
   if (!cover) throw Error('Invalid cover for ' + id);
   async function asset(file, ext) {
     const path = await source(file, ext);
-    if (exporting) await fs.copyFile(path, 'out' + dir + '/' + file);
+    await fs.copyFile(path, 'public' + dir + '/' + file);
     return dir + '/' + file;
   }
   approved.push({id, title:required(p.title), category:required(p.category), format:p.format,
