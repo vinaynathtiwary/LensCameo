@@ -77,14 +77,14 @@ export type PageInfo = {
 export const mainPages = {
   home: {
     path: '/',
-    title: 'Photography & Film in Delhi NCR',
+    title: 'Wedding Photographer, Pre-Wedding Shoot & Films in Delhi NCR',
     description:
       'LensCameo Motion Production photographs weddings, birthdays and car deliveries and makes brand and documentary films across Delhi NCR. Enquire on WhatsApp.',
     image: 'hero-optical',
   },
   work: {
     path: '/work',
-    title: 'Photography & Film Portfolio in Delhi NCR',
+    title: 'Wedding, Pre-Wedding & Car Delivery Portfolio in Delhi NCR',
     description:
       'Explore LensCameo photography and film categories and request samples for weddings, birthdays, car deliveries and brand stories on WhatsApp.',
     image: 'doc-study',
