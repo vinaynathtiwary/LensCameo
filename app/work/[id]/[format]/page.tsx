@@ -68,7 +68,7 @@ export default async function Portfolio(props: Props) {
     <section className="wrap collection">
       <Breadcrumbs name={page.title} parent="Work" path={page.path} />
       <div className="eyebrow">{page.format} portfolio</div>
-      <h1>{page.title} {page.format === 'photo' ? 'photography' : 'films'}</h1>
+      <h1>{page.title}</h1>
       {options.length > 1 && (
         <div className="switch" role="group" aria-label="Portfolio format">
           {options.map((p) => (
@@ -109,7 +109,10 @@ export default async function Portfolio(props: Props) {
           />
           <div>
             <h2>Request {page.format} samples</h2>
-            <p>No public projects in this collection yet. Ask which examples are available to view.</p>
+            <p>
+              No public projects in this collection yet. Ask which examples are
+              available to view.
+            </p>
             {service && <p>{service.moment}</p>}
             <a className="cta" href={request}>
               Ask on WhatsApp <ArrowRight size={18} />
@@ -118,11 +121,22 @@ export default async function Portfolio(props: Props) {
         </div>
       )}
       <div className="service-links">
-        <Link href={'/work/' + page.format}>All {page.format === 'photo' ? 'photos' : 'films'}</Link>
-        {services.filter(s => s.portfolio === page.path ||
-          (page.slug === 'documentaries' && s.slug === 'brand-documentary-films') ||
-          (page.slug === 'automotive' && s.slug === 'car-delivery-shoot')
-        ).map(s => <Link key={s.slug} href={'/services/' + s.slug}>{s.name}</Link>)}
+        <Link href={'/work/' + page.format}>
+          All {page.format === 'photo' ? 'photos' : 'films'}
+        </Link>
+        {services
+          .filter(
+            (s) =>
+              s.portfolio === page.path ||
+              (page.slug === 'documentaries' &&
+                s.slug === 'brand-documentary-films') ||
+              (page.slug === 'automotive' && s.slug === 'car-delivery-shoot'),
+          )
+          .map((s) => (
+            <Link key={s.slug} href={'/services/' + s.slug}>
+              {s.name}
+            </Link>
+          ))}
         <Link href="/services">Our services</Link>
         <Link href={'/contact#' + page.path}>Check your date</Link>
       </div>

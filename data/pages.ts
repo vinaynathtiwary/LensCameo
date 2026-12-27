@@ -29,7 +29,7 @@ export const services = [
   },
   {
     slug: 'car-delivery-shoot',
-    portfolio: '/work/automotive/photo',
+    portfolio: '/work/automotive/film',
     name: 'Car delivery shoot',
     image: 'auto-motion',
     intro:

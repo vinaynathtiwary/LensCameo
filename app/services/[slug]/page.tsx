@@ -1,3 +1,5 @@
+import { published } from '@/lib/published';
+import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { servicePages } from '@/data/pages';
@@ -19,8 +21,11 @@ export async function generateMetadata(props: Props) {
 }
 export default async function Page(props: Props) {
   const s = await service(props);
+  const car =
+    s.slug === 'car-delivery-shoot' &&
+    published.find((p) => p.id === 'moment-of-arrival-film');
   return (
-    <section className="wrap reading">
+    <section className={car ? 'wrap reading with-preview' : 'wrap reading'}>
       <Breadcrumbs name={s.name} path={s.path} parent="Services" />
       <Schema
         value={{
@@ -33,30 +38,46 @@ export default async function Page(props: Props) {
           areaServed: contactConfig.serviceAreas,
         }}
       />
-      <h1>{s.title}</h1>
-      <p>
-        {s.intro} {s.brief}
-      </p>
-      <p><Link href={s.portfolio}>View portfolio →</Link></p>
-      <a
-        className="cta"
-        href={
-          links.WhatsApp +
-          '?text=' +
-          encodeURIComponent(
-            'Hello LensCameo, I’d like to check availability for ' +
-              s.name.toLowerCase() +
-              '.',
-          )
-        }
-      >
-        Enquire on WhatsApp
-      </a>
+      <div className="brief">
+        <div>
+          <h1>{s.title}</h1>
+          <p>
+            {s.intro} {s.brief}
+          </p>
+          <p>
+            <Link href={s.portfolio}>View portfolio →</Link>
+          </p>
+          <a
+            className="cta"
+            href={
+              links.WhatsApp +
+              '?text=' +
+              encodeURIComponent(
+                'Hello LensCameo, I’d like to check availability for ' +
+                  s.name.toLowerCase() +
+                  '.',
+              )
+            }
+          >
+            Enquire on WhatsApp
+          </a>
+        </div>
+        {car && (
+          <Link className="car-preview" href={'/work/' + car.id}>
+            <Image
+              width={360}
+              height={600}
+              src={car.coverImage}
+              alt={car.coverAlt}
+            />
+            <span>▶ Watch the handover</span>
+          </Link>
+        )}
+      </div>
       <h2>{s.heading}</h2>
       <p>{s.body}</p>
       <h2>Booking questions</h2>
       <Questions subject={s.name.toLowerCase()} />
-
       {s.slug === 'brand-documentary-films' && (
         <>
           {' '}

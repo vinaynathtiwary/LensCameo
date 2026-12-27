@@ -1,94 +1,119 @@
 'use client';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, ArrowDown } from 'lucide-react';
+import { ArrowDown, ArrowRight, Play, Pause, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 import { heroReel } from '@/data/siteConfig';
-import { useState, useRef, useEffect } from 'react';
 import { Chat } from './Studio';
-const slides = [
-  [
-    'hero-optical',
-    'A vintage camera lens and prism catching the afternoon sun',
-  ],
-  ['wedding-motif', 'Marigolds and a brass lamp in warm window light'],
-  ['doc-study', 'A magnifier beside illuminated strips of film'],
-];
-export default function Hero() {
-  const index = 0;
-  const firstImage = useRef(true);
-  const player = useRef<HTMLVideoElement>(null);
-  const [failed, fail] = useState(false);
-  const reel = heroReel && !failed;
+
+export default function Hero({ poster }: { poster: string }) {
+  const video = useRef<HTMLVideoElement>(null);
+  const [state, set] = useState<
+    'idle' | 'loading' | 'playing' | 'paused' | 'failed'
+  >('idle');
+  const active = state !== 'idle' && state !== 'failed';
   useEffect(() => {
-    const video = player.current;
-    if (!video) return;
+    if (!active) return;
+    const el = video.current!;
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
-    function update() {
-      if (motion.matches) video?.pause();
-      else video?.play().catch(() => {});
-    }
-    update();
-    motion.addEventListener('change', update);
-    return () => motion.removeEventListener('change', update);
-  }, []);
+    const pause = () => el.pause();
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) pause();
+    });
+    observer.observe(el);
+    document.addEventListener('visibilitychange', pause);
+    motion.addEventListener('change', pause);
+    return () => {
+      observer.disconnect();
+      motion.removeEventListener('change', pause);
+      document.removeEventListener('visibilitychange', pause);
+    };
+  }, [active]);
+  useEffect(() => {
+    if (state !== 'loading') return;
+    const timer = setTimeout(() => set('failed'), 35000);
+    return () => clearTimeout(timer);
+  }, [state]);
+  function control() {
+    if (state === 'loading') set('idle');
+    else if (state === 'playing') video.current?.pause();
+    else if (state === 'paused')
+      video.current?.play().catch(() => set('failed'));
+    else set('loading');
+  }
   return (
     <section className="hero">
       <div className="scene">
-        {reel ? (
+        <Image src={poster} alt="" fill preload fetchPriority="high" />
+        {active && (
           <video
-            ref={player}
+            ref={video}
+            src={heroReel}
             muted
-            loop
             playsInline
-            preload="metadata"
-            poster="/images/editorial/wedding-motif.webp" autoPlay aria-hidden="true" tabIndex={-1}
-            onError={() => fail(true)}
+            autoPlay
+            loop
+            poster={poster}
+            aria-hidden="true"
+            tabIndex={-1}
+            onPlaying={() => set('playing')}
+            onPause={() => set('paused')}
+            onWaiting={() => set('loading')}
+            onError={() => set('failed')}
             onTimeUpdate={(e) => {
               if (e.currentTarget.currentTime >= 15)
                 e.currentTarget.currentTime = 0;
             }}
-            src={heroReel}
-          />
-        ) : (
-          <Image
-            key={index}
-            onLoad={(event) => {
-              if (!firstImage.current) return;
-              firstImage.current = false;
-              if (index === 0) event.currentTarget.classList.add('focus-in');
-            }}
-            src={'/images/editorial/' + slides[index][0] + '.webp'}
-            alt={slides[index][1]}
-            fill
-            sizes="100vw"
-            preload={index === 0}
-            fetchPriority={index === 0 ? 'high' : undefined}
-            loading={index ? 'eager' : undefined}
           />
         )}
       </div>
-      <div className="intro hero-copy">
+      <div className="intro">
         <div className="eyebrow">Photography &amp; Film Studio</div>
         <h1>
           Stories told
           <br />
           <em>in light.</em>
         </h1>
-        <p>Weddings, pre-weddings, car deliveries &amp; brand films — Delhi, Gurugram, Noida, Ghaziabad &amp; Faridabad · January bookings open</p>
-        <ul className="hero-badges" aria-label="Studio highlights">
-          <li>Photo + Film</li><li>Delhi NCR</li><li>January bookings open</li>
-        </ul>
+        <p>
+          Weddings, celebrations and brand stories across Delhi, Gurugram,
+          Noida, Ghaziabad and Faridabad.
+        </p>
         <div className="actions">
           <Chat />
           <Link className="more" href="/work">
-            View work <ArrowRight size={19} />
+            View work <ArrowRight size={18} />
           </Link>
         </div>
       </div>
       <div className="base">
-        <a href="#categories">
-          <ArrowDown size={19} /> Scroll to explore
+        <a href="#categories" aria-label="Explore shoot categories">
+          <ArrowDown size={18} />
+          Explore
         </a>
+        {heroReel && (
+          <button
+            className="playback"
+            title="Decorative background video from Pexels"
+            onClick={control}
+          >
+            {state === 'playing' ? (
+              <Pause size={16} />
+            ) : state === 'loading' ? (
+              <X size={16} />
+            ) : (
+              <Play size={16} />
+            )}
+            {state === 'playing'
+              ? 'Pause video'
+              : state === 'loading'
+                ? 'Loading · Cancel'
+                : state === 'failed'
+                  ? 'Retry video'
+                  : state === 'paused'
+                    ? 'Resume video'
+                    : 'Play background video'}
+          </button>
+        )}
       </div>
     </section>
   );

@@ -15,7 +15,7 @@ import { links } from './Studio';
 const GalleryGrid = dynamic(() => import('./GalleryGrid'));
 export default function WorkShowcase({
   projects,
-  format = "photo",
+  format = 'photo',
   featured = false,
   collection = false,
   sequence = false,
@@ -31,7 +31,9 @@ export default function WorkShowcase({
   const [frame, setFrame] = useState(0);
   const start = useRef<{ x: number; y: number } | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
-  const filtered = projects.filter(p => featured || collection || format === p.format);
+  const filtered = projects.filter(
+    (p) => featured || collection || format === p.format,
+  );
   const pair =
     !featured &&
     filtered.find((p) => p.comparison?.original.src && p.comparison.edited.src)
@@ -55,7 +57,11 @@ export default function WorkShowcase({
         <div className="filters">
           <div role="group" aria-label="Gallery format" className="switch">
             {(['photo', 'film'] as const).map((f) => (
-              <Link key={f} href={'/work/' + f} aria-current={format === f ? 'page' : undefined}>
+              <Link
+                key={f}
+                href={'/work/' + f}
+                aria-current={format === f ? 'page' : undefined}
+              >
                 {f === 'photo' ? (
                   <>
                     <Camera size={18} />
@@ -71,36 +77,55 @@ export default function WorkShowcase({
             ))}
           </div>
           <div className="service-links" aria-label="Categories">
-            {portfolios.filter(c => c.format === format && (filtered.length || !c.tile)).map(c =>
-              <Link key={c.path} href={c.path}>{c.title}</Link>
-            )}
+            {portfolios
+              .filter(
+                (c) => c.format === format && (filtered.length || !c.tile),
+              )
+              .map((c) => (
+                <Link key={c.path} href={c.path}>
+                  {c.title}
+                </Link>
+              ))}
           </div>
         </div>
       )}
       {!collection && !featured && !filtered.length && (
         <>
-        <p>Choose a category to request {format} samples, or <Link href="/contact">contact the studio</Link> to discuss your shoot.</p>
-        <Categories format={format} />
+          <p>
+            Choose a category to request {format} samples, or{' '}
+            <Link href="/contact">contact the studio</Link> to discuss your
+            shoot.
+          </p>
+          <Categories format={format} />
         </>
       )}
-      {sequence && filtered[0]?.galleryImages.map((frame, i) => (
-        <figure key={frame.src}>
-          <button type="button" onClick={() => open(filtered[0], i)}
-            aria-label={'Enlarge photo ' + (i + 1) + ' — ' + frame.alt}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={frame.src} alt={frame.alt} width={frame.width} height={frame.height}
-              srcSet={frame.srcSet} sizes="(min-width: 1250px) 1100px, 88vw"
-              loading={i ? 'lazy' : 'eager'} />
-          </button>
-          <figcaption>{frame.caption}</figcaption>
-        </figure>
-      ))}
+      {sequence && (
+        <div className="sequence">
+          {filtered[0]?.galleryImages.map((frame, i) => (
+            <figure key={frame.src}>
+              <button
+                type="button"
+                onClick={() => open(filtered[0], i)}
+                aria-label={'Enlarge photo ' + (i + 1) + ' — ' + frame.alt}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={frame.src}
+                  alt={frame.alt}
+                  width={frame.width}
+                  height={frame.height}
+                  srcSet={frame.srcSet}
+                  sizes="(min-width: 950px) 29vw, (min-width: 520px) 44vw, 90vw"
+                  loading={i ? 'lazy' : 'eager'}
+                />
+              </button>
+              <figcaption>{frame.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      )}
       {!sequence && filtered.length > 0 && (
-        <GalleryGrid
-          projects={filtered}
-          filterKey={format}
-          open={open}
-        />
+        <GalleryGrid projects={filtered} filterKey={format} open={open} />
       )}
       {pair && (
         <section className="grading">
@@ -145,31 +170,63 @@ export default function WorkShowcase({
               }}
             >
               {failed ? (
-                <p role="alert">Photo unavailable. <button onClick={() => fail(false)}>Retry</button></p>
-              ) : <Image
-                key={frame}
-                onError={() => fail(true)}
-                src={photos[frame]?.src || current.coverImage}
-                alt={photos[frame]?.alt || current.coverAlt}
-                fill
-                sizes="100vw"
-              />}
+                <p role="alert">
+                  Photo unavailable.{' '}
+                  <button onClick={() => fail(false)}>Retry</button>
+                </p>
+              ) : (
+                <Image
+                  key={frame}
+                  onError={() => fail(true)}
+                  src={photos[frame]?.src || current.coverImage}
+                  alt={photos[frame]?.alt || current.coverAlt}
+                  fill
+                  sizes="100vw"
+                />
+              )}
             </div>
           ) : video.kind === 'embed' ? (
-            <iframe
-              title={current.title}
-              src={video.src + '&autoplay=1'}
-              allow="autoplay; fullscreen"
-            />
+            <div className="film-stage">
+              <iframe
+                title={current.title}
+                src={video.src + '&autoplay=1&playsinline=1'}
+                allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
+                allowFullScreen
+              />
+            </div>
           ) : video.kind === 'file' ? (
-            failed ? <p>Film unavailable. <button onClick={() => fail(false)}>Retry</button></p> :
-            <video src={video.src} poster={current.videoPoster} controls playsInline autoPlay onError={() => fail(true)}>
-              {current.captions && <track kind="captions" src={current.captions} label="Captions" default />}
-            </video>
+            failed ? (
+              <p>
+                Film unavailable.{' '}
+                <button onClick={() => fail(false)}>Retry</button>
+              </p>
+            ) : (
+              <video
+                src={video.src}
+                poster={current.videoPoster}
+                controls
+                playsInline
+                autoPlay
+                onError={() => fail(true)}
+              >
+                {current.captions && (
+                  <track
+                    kind="captions"
+                    src={current.captions}
+                    label="Captions"
+                    default
+                  />
+                )}
+              </video>
+            )
           ) : null)}
         <div className="viewer-bar">
-          {photos[frame]?.caption && <span aria-live="polite">{photos[frame].caption}</span>}
-          {current && !sequence && <a href={'/work/' + current.id}>View project</a>}
+          {photos[frame]?.caption && (
+            <span aria-live="polite">{photos[frame].caption}</span>
+          )}
+          {current && !sequence && (
+            <a href={'/work/' + current.id}>View project</a>
+          )}
           {photos.length > 1 && (
             <div>
               <button aria-label="Previous" onClick={() => move(-1)}>
@@ -193,8 +250,15 @@ export default function WorkShowcase({
                   'Hello LensCameo, I’m interested in the style of ' +
                     current.title +
                     (photos.length ? ' (photo ' + (frame + 1) + ')' : '') +
-                    ' · ' + getCategoryLabel(current.category) + ' · ' + current.format +
-                    '\n' + siteConfig.siteUrl + '/work/' + current.id + '\nCould you share availability and pricing?',
+                    ' · ' +
+                    getCategoryLabel(current.category) +
+                    ' · ' +
+                    current.format +
+                    '\n' +
+                    siteConfig.siteUrl +
+                    '/work/' +
+                    current.id +
+                    '\nCould you share availability and pricing?',
                 )
               }
             >

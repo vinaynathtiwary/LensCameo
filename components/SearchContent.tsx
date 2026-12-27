@@ -103,37 +103,41 @@ export function ServiceLinks() {
     </div>
   );
 }
-export function Questions({ subject = 'a shoot' }: { subject?: string }) {
+export const bookingAnswers = [
+  [
+    'How can I get a quote?',
+    'Send your date, locations, hours of coverage and whether you want photographs, a film or both. Ask for an itemised quote before confirming.',
+  ],
+  [
+    'When will my photos or film be ready?',
+    'Share any deadline when you enquire. Check the final delivery date and whether a preview is included.',
+  ],
+  [
+    'Is an advance required?',
+    'Before paying, confirm the amount, due date and what secures your booking with the studio.',
+  ],
+  [
+    'Can I change or cancel a booking?',
+    'Contact us with the original date and any alternatives. Check the cancellation, refund and rescheduling terms for your booking.',
+  ],
+  [
+    'Is travel included?',
+    'List every venue, including stops between ceremonies. Ask which journeys are covered by the quote.',
+  ],
+];
+export function Questions({ subject }: { subject?: string }) {
   return (
     <div className="questions">
-      <h3>What is the price for {subject}?</h3>
-      <p>
-        For a quote, send the date, location, hours of coverage and whether you
-        want photos, film or both. Ask what the quote includes before
-        confirming.
-      </p>
-      <h3>When will I receive the finished work?</h3>
-      <p>
-        Ask for separate preview and final delivery dates when you enquire. If
-        you need the finished work for an event or launch, include that deadline
-        in your message.
-      </p>
-      <h3>Do I need to pay an advance?</h3>
-      <p>
-        Check with LensCameo before making a payment. Ask whether an advance is
-        required, how much is due and when your date is confirmed.
-      </p>
-      <h3>Can I cancel or change my date?</h3>
-      <p>
-        Request the cancellation, refund and rescheduling terms before booking.
-        To change an existing booking, contact the studio with your original
-        date and any alternative dates.
-      </p>
-      <h3>Are travel charges included?</h3>
-      <p>
-        Share each venue and any travel between locations. Ask whether the quote
-        covers those journeys or lists travel separately.
-      </p>
+      {bookingAnswers.map(([q, a], i) => (
+        <details key={q}>
+          <summary>
+            {subject && i === 0
+              ? 'How can I get a quote for ' + subject + '?'
+              : q}
+          </summary>
+          <p>{a}</p>
+        </details>
+      ))}
     </div>
   );
 }

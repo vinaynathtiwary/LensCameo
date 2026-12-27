@@ -1,97 +1,109 @@
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, Share2 } from 'lucide-react';
+import { useRef, useEffect } from 'react';
+import { ArrowUpRight, Menu, X, Share2 } from 'lucide-react';
 import { Brand, Contacts } from './Studio';
 import { siteConfig } from '@/data/siteConfig';
+
 export default function SiteHeader() {
   const path = usePathname();
-  const [open, toggle] = useState(false);
+  const panel = useRef<HTMLDialogElement>(null);
   const header = useRef<HTMLElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   useEffect(() => {
-    if (path !== '/') return;
-    const update = () => {
-      header.current?.toggleAttribute('data-scrolled', window.scrollY > 8);
-    };
+    const menu = panel.current!;
+    const desktop = matchMedia('(min-width:950px)');
+    const close = () => menu.close();
+    const update = () =>
+      header.current?.toggleAttribute('data-scrolled', scrollY > 8);
     update();
-    window.addEventListener('scroll', update, { passive: true });
-    return () => window.removeEventListener('scroll', update);
-  }, [path]);
-
-  useEffect(() => {
-    if (!open) return;
-    const desktop = window.matchMedia('(min-width: 950px)');
-    const close = () => toggle(false);
-    function outside(event: Event) {
-      if (!header.current?.contains(event.target as Node)) close();
-    }
+    addEventListener('scroll', update, { passive: true });
     desktop.addEventListener('change', close);
-    document.addEventListener('pointerdown', outside);
-    document.addEventListener('focusin', outside);
     return () => {
+      close();
+      removeEventListener('scroll', update);
       desktop.removeEventListener('change', close);
-      document.removeEventListener('pointerdown', outside);
-      document.removeEventListener('focusin', outside);
     };
-  }, [open]);
-  return (
-    <header
-      ref={header}
-      className={path === '/' ? 'overlay' : ''}
-      onKeyDown={(e) => {
-        if (open && e.key === 'Escape') {
-          toggle(false);
-          trigger.current?.focus();
-        }
-      }}
-    >
-      <div onClick={() => toggle(false)}>
-        <Brand />
-      </div>
-      <button
-        id="menu"
-        ref={trigger}
-        aria-label={open ? 'Close menu' : 'Open menu'}
-        aria-controls="site-navigation"
-        aria-expanded={open}
-        onClick={() => toggle(!open)}
-      >
-        <span aria-hidden="true" />
-      </button>
-      <nav
-        id="site-navigation"
-        aria-label="Main"
-        className={open ? 'open' : ''}
-      >
+  }, [path]);
+  function navigation(mobile = false) {
+    return (
+      <nav aria-label="Main" className={mobile ? 'drawer-links' : 'oval'}>
         {siteConfig.navItems.map(({ href, label }) => (
           <Link
-            key={href}
             href={href}
-            aria-current={path === href ? 'page' : path.startsWith(href + '/') ? 'location' : undefined}
-            onClick={() => toggle(false)}
+            key={href}
+            aria-current={
+              path === href
+                ? 'page'
+                : path.startsWith(href + '/')
+                  ? 'location'
+                  : undefined
+            }
+            onClick={() => panel.current?.close()}
           >
             {label}
+            {mobile && <ArrowUpRight size={20} />}
           </Link>
         ))}
-        <div className="mobile-social">
-          <Contacts />
-        </div>
       </nav>
+    );
+  }
+  return (
+    <header ref={header} className={path === '/' ? 'overlay' : ''}>
+      <Brand />
+      {navigation()}
       <button
         className="social-trigger"
         aria-label="Contact and social links"
         popoverTarget="social-panel"
       >
-        <Share2 size={18} />
+        <Share2 size={19} />
       </button>
       <div id="social-panel" popover="auto">
         <Contacts />
       </div>
-      <Link href="/contact" className="outline" onClick={() => toggle(false)}>
+      <Link className="outline" href="/contact">
         Let’s talk <ArrowUpRight size={18} />
       </Link>
+      <button
+        id="menu"
+        ref={trigger}
+        aria-label="Open menu"
+        aria-haspopup="dialog"
+        aria-controls="navigation-panel"
+        aria-expanded="false"
+        onClick={(e) => {
+          panel.current?.showModal();
+          e.currentTarget.setAttribute('aria-expanded', 'true');
+        }}
+      >
+        <Menu />
+      </button>
+      <dialog
+        className="drawer"
+        id="navigation-panel"
+        aria-label="Navigation"
+        ref={panel}
+        onClose={() => trigger.current?.setAttribute('aria-expanded', 'false')}
+        onClick={(e) => {
+          if (e.target === e.currentTarget) panel.current?.close();
+        }}
+      >
+        <div className="drawer-body">
+          <div className="drawer-top">
+            <span>Menu</span>
+            <button
+              aria-label="Close menu"
+              onClick={() => panel.current?.close()}
+            >
+              <X />
+            </button>
+          </div>
+          {navigation(true)}
+          <Contacts />
+        </div>
+      </dialog>
     </header>
   );
 }

@@ -14,13 +14,11 @@ export default function Page() {
       <Breadcrumbs path="/services" name="Services" />
       <h1>Our services</h1>
       <p>
-        LensCameo Motion Production provides photography and film for weddings,
-        birthdays, car deliveries and brands in Delhi, Gurugram, Noida,
-        Ghaziabad and Faridabad. Send your date and location on WhatsApp to
-        check availability and book.
+        Explore photography and film across Delhi NCR. Choose a service to see
+        examples or send us your date and location for a quote.
       </p>
-      <ServiceLinks />
       <Services />
+      <ServiceLinks />
       <section className="grading">
         <h2>Booking questions</h2>
         <Questions />

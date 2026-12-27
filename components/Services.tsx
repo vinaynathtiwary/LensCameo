@@ -11,7 +11,9 @@ export default function Services() {
   const [focus, mark] = useState('');
   useEffect(() => {
     const hash = location.hash.slice(1);
-    const index = serviceSections.findIndex(section => section.items.some(i => i.category === hash));
+    const index = serviceSections.findIndex((section) =>
+      section.items.some((i) => i.category === hash),
+    );
     if (index >= 0)
       requestAnimationFrame(() => {
         set(index);
@@ -35,39 +37,64 @@ export default function Services() {
         ))}
       </div>
       {serviceSections.map((section, index) => (
-      <div key={section.id} className="grid cards" hidden={tab !== index}>
-        {section.items.map(item => (
-          <article key={item.id} className={item.category === focus ? 'chosen' : ''}>
-            <h3>{item.title}</h3>
-            <p>{item.moment}</p>
-            <Link
-              className="portfolio-link"
-              aria-label={item.title + ' portfolio'}
-              href={portfolioPath(item.category, index ? 'film' : 'photo')}
+        <div key={section.id} className="grid cards" hidden={tab !== index}>
+          {section.items.map((item) => (
+            <article
+              key={item.id}
+              className={item.category === focus ? 'chosen' : ''}
             >
-              View portfolio <ArrowUpRight size={16} />
-            </Link>
-            {services.filter(s => s.portfolio === portfolioPath(item.category, index ? 'film' : 'photo') ||
-              (item.category === 'documentaries' && s.slug === 'brand-documentary-films') ||
-              (item.category === 'automotive' && s.slug === 'car-delivery-shoot')
-            ).map(s => <Link key={s.slug} className="direct" href={'/services/' + s.slug}>{s.name} details</Link>)}
-            <a
-              className="direct"
-              href={
-                links.WhatsApp +
-                '?text=' +
-                encodeURIComponent(
-                  'Hello LensCameo, I’m interested in ' + item.title + '.',
-                )
-              }
-            >
-              Enquire <ArrowUpRight size={16} />
-            </a>
-          </article>
-        ))}
-      </div>
+              <h3>{item.title}</h3>
+              <p>{item.moment}</p>
+              <div className="service-actions">
+                <Link
+                  className="portfolio-link"
+                  aria-label={item.title + ' portfolio'}
+                  href={portfolioPath(item.category, index ? 'film' : 'photo')}
+                >
+                  View portfolio <ArrowUpRight size={16} />
+                </Link>
+                {services
+                  .filter(
+                    (s) =>
+                      s.portfolio ===
+                        portfolioPath(
+                          item.category,
+                          index ? 'film' : 'photo',
+                        ) ||
+                      (item.category === 'documentaries' &&
+                        s.slug === 'brand-documentary-films') ||
+                      (item.category === 'automotive' &&
+                        s.slug === 'car-delivery-shoot'),
+                  )
+                  .map((s) => (
+                    <Link
+                      key={s.slug}
+                      className="direct"
+                      href={'/services/' + s.slug}
+                    >
+                      {s.name} details
+                    </Link>
+                  ))}
+                <a
+                  className="direct"
+                  href={
+                    links.WhatsApp +
+                    '?text=' +
+                    encodeURIComponent(
+                      'Hello LensCameo, I’m interested in ' + item.title + '.',
+                    )
+                  }
+                >
+                  Enquire <ArrowUpRight size={16} />
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
       ))}
-      <noscript><style>{".grid.cards[hidden] { display: grid !important }"}</style></noscript>
+      <noscript>
+        <style>{'.grid.cards[hidden] { display: grid !important }'}</style>
+      </noscript>
     </>
   );
 }

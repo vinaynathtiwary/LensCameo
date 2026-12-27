@@ -1,3 +1,5 @@
+import { published } from '@/lib/published';
+import Link from 'next/link';
 import { Breadcrumbs } from '@/components/SearchContent';
 import { buildPageMetadata } from '@/lib/seo';
 import { mainPages } from '@/data/pages';
@@ -6,6 +8,8 @@ import { Chat } from '@/components/Studio';
 
 export const metadata = buildPageMetadata(mainPages.about);
 export default function About() {
+  const shoot = published.find((p) => p.id === 'pre-wedding-portfolio');
+  const frame = shoot?.galleryImages[4];
   return (
     <section className="wrap split">
       <div>
@@ -27,13 +31,17 @@ export default function About() {
         </p>
         <Chat />
       </div>
-      <Image
-        src="/images/editorial/about-studio.webp"
-        width={900}
-        height={960}
-        sizes="(min-width:800px) 45vw,100vw"
-        alt="Open album, notebook and gold ribbon on a studio table"
-      />
+      {shoot && frame && (
+        <Link className="about-frame" href={'/work/' + shoot.id}>
+          <Image
+            src={frame.src}
+            width={frame.width}
+            height={frame.height}
+            alt={frame.alt}
+          />
+          <span>View pre-wedding portraits ↗</span>
+        </Link>
+      )}
     </section>
   );
 }
