@@ -59,7 +59,7 @@ for (const p of projects) {
     summary:required(p.summary), location:p.location || '', featured:p.featured === true,
     coverImage:cover.src, coverAlt:cover.alt, galleryImages, isPreview:false,
     orientation:cover.width > cover.height ? 'landscape' : 'portrait', plateNumber:'', caption:cover.caption,
-    videoPoster:film ? cover.src : '', videoUrl:film ? await asset(p.video, /[.](mp4|webm)$/) : '',
+    videoPoster:film ? cover.src : '', videoUrl:film ? (p.youtubeId ? 'https://www.youtube.com/watch?v='+p.youtubeId : await asset(p.video, /[.](mp4|webm)$/)) : '',
     captions:film && p.captions ? await asset(p.captions, /[.]vtt$/) : undefined,
     duration:film ? p.duration : undefined, uploadDate:film ? p.uploadDate : undefined});
 }
