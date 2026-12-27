@@ -52,7 +52,7 @@ export const siteConfig: SiteConfig = {
   siteUrl: 'https://www.lenscameo.com',
   locale: 'en_IN',
   defaultDescription:
-    'LensCameo Motion Production is a wedding photographer and film studio in Delhi NCR for pre-wedding shoots, engagement, birthday photography, car delivery films, brand films and documentaries in Delhi, Noida, Gurugram, Ghaziabad and Faridabad. January bookings open.',
+    'LensCameo Motion Production is a wedding photographer and film studio in Delhi NCR for pre-wedding shoots, engagement, birthday photography, car delivery films, brand films and documentaries in Delhi, Noida, Gurugram, Ghaziabad and Faridabad.',
   heroStyle: 'split',
   logo: {
     src: '/LensCameo-Studio.svg',

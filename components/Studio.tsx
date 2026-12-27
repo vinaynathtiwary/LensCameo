@@ -25,15 +25,14 @@ export function Brand({ full = false }: { full?: boolean }) {
   }
   return (
     <Link className="brand" href="/">
-      <span className="brand-mark">
-        <Image
-          src="/LensCameo-Studio.svg"
-          alt=""
-          width={100}
-          height={100}
-          loading="eager"
-        />
-      </span>
+      <Image
+        className="camera"
+        src="/lenscameo-camera.svg"
+        alt=""
+        width={48}
+        height={48}
+        loading="eager"
+      />
       <span>
         LensCameo<small>Motion Production</small>
       </span>

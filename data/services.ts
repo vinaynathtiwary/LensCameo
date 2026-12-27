@@ -38,8 +38,7 @@ export const serviceSections: readonly ServiceSection[] = [
       {
         id: 'photo-weddings',
         title: 'Pre-weddings & weddings',
-        moment:
-          'From a quiet pre-wedding morning walk in central Delhi to the colour and pace of a haldi, sangeet, or wedding ceremony with both families.',
+        moment: 'Ceremonies, candid family moments and portraits of the couple.',
         deliverable:
           'Enquire for pre-wedding stills, full wedding-day coverage, or selected ceremony coverage shaped as a cohesive gallery.',
         category: 'weddings-pre-weddings',
@@ -48,8 +47,7 @@ export const serviceSections: readonly ServiceSection[] = [
       {
         id: 'photo-family',
         title: 'Birthdays & family events',
-        moment:
-          'Milestone birthdays, anniversaries, housewarmings, and multi-generational gatherings where grandparents, cousins, and friends share the same table.',
+        moment: 'Birthday parties, anniversaries and group portraits across generations.',
         deliverable:
           'Enquire for candid event photography alongside relaxed family portraits taken before the crowd thins out.',
         category: 'birthdays-family',
@@ -58,8 +56,7 @@ export const serviceSections: readonly ServiceSection[] = [
       {
         id: 'photo-automotive',
         title: 'Car deliveries & automotive photography',
-        moment:
-          'The showroom handover, the cloth coming off the bonnet, your family’s reaction beside the car, and the first drive onto the open road.',
+        moment: 'The unveiling, key handover and first drive, with close-ups of the car.',
         deliverable:
           'Enquire for delivery-day photographs, exterior and interior details, a reveal film, or photographs and film together.',
         category: 'automotive',
@@ -68,8 +65,7 @@ export const serviceSections: readonly ServiceSection[] = [
       {
         id: 'photo-portraits',
         title: 'Portraits',
-        moment:
-          'Individual portraits for founders, artists, authors, and families who want calm, direct photographs without stiff studio poses.',
+        moment: 'Relaxed portraits for individuals, families and creative professionals.',
         deliverable:
           'Enquire for on-location portrait sessions at your home, workplace, or an outdoor setting in Delhi NCR.',
         category: 'portraits',
@@ -78,8 +74,7 @@ export const serviceSections: readonly ServiceSection[] = [
       {
         id: 'photo-brands',
         title: 'Brand & product photography',
-        moment:
-          'A maker’s workshop, a hospitality space opening in Gurugram, or a tactile product line photographed in the setting it belongs in.',
+        moment: 'Products, workspaces and the people who make them.',
         deliverable:
           'Enquire for product stills, workspace documentation, and editorial imagery planned around your campaign or catalogue.',
         category: 'brands',
@@ -100,8 +95,7 @@ export const serviceSections: readonly ServiceSection[] = [
       {
         id: 'film-weddings',
         title: 'Pre-wedding & wedding films',
-        moment:
-          'The pause before the ceremony begins, the laughter across a courtyard, and the vows and toasts spoken by people who know you well.',
+        moment: 'From a quiet moment before the ceremony to the vows and toasts.',
         deliverable:
           'Enquire for a pre-wedding film, wedding highlight edit, or longer documentary-style wedding film.',
         category: 'weddings-pre-weddings',
@@ -110,8 +104,7 @@ export const serviceSections: readonly ServiceSection[] = [
       {
         id: 'film-events',
         title: 'Event highlights',
-        moment:
-          'Family celebrations, launches, panel evenings, and community gatherings where the energy builds room by room.',
+        moment: 'Highlights of family celebrations, launches and community events.',
         deliverable:
           'Enquire for a concise event highlight film capturing speakers, reactions, and the atmosphere of the venue.',
         category: 'birthdays-family',
@@ -120,8 +113,7 @@ export const serviceSections: readonly ServiceSection[] = [
       {
         id: 'film-automotive',
         title: 'Car-delivery reveals',
-        moment:
-          'The keys changing hands, the first start-up sound, your parents seeing the car in person, and that quiet drive home from the showroom.',
+        moment: 'The first look, the sound of the engine and the journey home.',
         deliverable:
           'Enquire for a car-delivery reveal film on its own, or pair it with delivery-day still photography.',
         category: 'automotive',
@@ -130,8 +122,7 @@ export const serviceSections: readonly ServiceSection[] = [
       {
         id: 'film-documentary',
         title: 'Documentaries & interviews',
-        moment:
-          'Stories of craft, neighbourhoods, founders, and public initiatives told directly through the people living the work every day.',
+        moment: 'Interviews and observational footage of people, places and processes.',
         deliverable:
           'Enquire for sit-down interviews, observational documentary filming, and edited short-form documentary pieces.',
         category: 'documentaries',
@@ -140,8 +131,7 @@ export const serviceSections: readonly ServiceSection[] = [
       {
         id: 'film-brand',
         title: 'Brand films',
-        moment:
-          'Introducing a new studio, showing how a product is actually built, or letting a leadership team speak plainly to their audience.',
+        moment: 'Introduce a team, tell a founder’s story or show how a product is made.',
         deliverable:
           'Enquire for a primary brand film planned around a written brief, location schedule, and clear interview structure.',
         category: 'brands',
@@ -150,8 +140,7 @@ export const serviceSections: readonly ServiceSection[] = [
       {
         id: 'film-social',
         title: 'Short-form social videos',
-        moment:
-          'Vertical cuts built for Instagram Reels or campaign rollouts without losing the framing, sound clarity, or pacing of a proper shoot.',
+        moment: 'Vertical edits for social campaigns and mobile viewing.',
         deliverable:
           'Enquire for vertical short-form edits shot specifically for mobile viewing or adapted from a wider production.',
         category: 'social-videos',

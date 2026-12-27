@@ -10,6 +10,9 @@ if (mark === logo || mark.match(/<path /g)?.length !== 6) {
 const svg = mark.replace('width="5016" height="5016" viewBox="0 0 1254 1254"',
   'width="512" height="512" viewBox="311 177 632 632"') + '</svg>\n';
 await fs.writeFile('public/favicon.svg', svg);
+// Leave room around the full camera silhouette inside the rounded brand tile.
+await fs.writeFile('public/lenscameo-camera.svg',
+  svg.replace('311 177 632 632', '283 149 688 688'));
 const png = size => sharp(Buffer.from(svg)).resize(size).png().toBuffer();
 for (const size of [180, 192, 512]) {
   const bytes = await png(size);
