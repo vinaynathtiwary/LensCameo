@@ -86,7 +86,7 @@ export default function Hero() {
           <br />
           <em>in light.</em>
         </h1>
-        <p>Delhi, Gurugram, Noida, Ghaziabad &amp; Faridabad</p>
+        <p>Delhi, Gurugram, Noida, Ghaziabad &amp; Faridabad · January bookings open</p>
         <div className="actions">
           <Chat />
           <Link className="more" href="/work">
