@@ -90,7 +90,7 @@ export default function RootLayout({
         <footer className="site-footer">
           <div className="footer-grid">
             <div className="footer-brand">
-              <Brand full />
+              <Brand />
               <p>Stories told in light — wedding, pre-wedding, car delivery &amp; brand films across Delhi NCR.</p>
               <Contacts />
             </div>

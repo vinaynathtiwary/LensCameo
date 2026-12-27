@@ -1486,3 +1486,18 @@ html,body{overflow-x:clip}
 img,video{max-width:100%}
 @media(max-width:640px){.steps{border-radius:26px;margin:0 14px}.stat-card{padding:24px 18px 20px!important}.stat-card strong{font-size:clamp(28px,8.5vw,38px)}.footer-grid{gap:36px}.marquee-item{gap:24px;padding-right:24px}.timeline .step-card{padding:26px 22px!important}}
 @media(min-width:641px) and (max-width:949px){.stats{grid-template-columns:repeat(2,1fr)}.timeline{grid-template-columns:repeat(2,1fr)}.timeline .step-card:last-child{grid-column:1/-1}}
+
+/* logo fix: show only LC mark, no cropped text */
+.brand-mark{width:46px;height:46px;border-radius:12px;flex:none;background:#faf6ee}
+.brand-mark img{width:237%;left:-68%;top:-51%}
+.brand{align-items:center;text-align:left}
+.footer-brand .brand{font-size:34px}
+.full-logo{display:inline-block;background:#faf6ee;border-radius:16px;padding:10px}
+
+/* footer + marquee overlap fix */
+.site-footer{display:block!important}
+.footer-grid{display:grid!important;width:100%;grid-template-columns:1fr}
+@media(min-width:900px){.footer-grid{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr)!important}}
+.footer-brand,.footer-col{min-width:0}
+.footer-col .footer-links{display:flex!important;flex-direction:column;align-items:flex-start;flex-wrap:nowrap}
+.marquee{mask-image:none!important;-webkit-mask-image:none!important}
