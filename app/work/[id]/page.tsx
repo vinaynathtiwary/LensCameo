@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { Breadcrumbs, Videos } from '@/components/SearchContent';
 import WorkShowcase from '@/components/WorkShowcase';
 import { portfolioPath } from '@/data/collections';
-import { getCategoryLabel } from '@/lib/portfolio';
+import { getCategoryLabel, parseVideoUrl } from '@/lib/portfolio';
 import { published } from '@/lib/published';
 import { absolute, buildPageMetadata } from '@/lib/seo';
 import { links } from '@/components/Studio';
@@ -43,6 +43,7 @@ export default async function Story({params}: Props) {
   }
   const p = find(id);
   const category = getCategoryLabel(p.category);
+  const parsed = parseVideoUrl(p.videoUrl);
   const request = 'Hello LensCameo, could you share availability and pricing for a similar shoot?\n' +
     [category, p.format, p.title, absolute(path)].join(' · ');
   return (
@@ -53,11 +54,13 @@ export default async function Story({params}: Props) {
       {p.location && <p>{p.location}</p>}
       <p>{p.summary}</p>
       <Videos projects={[p]} />
-      {p.format === 'film' ? (
+      {p.format === 'film' ? (parsed.kind === 'embed' ? (
+        <iframe src={parsed.kind === 'embed' ? parsed.src : ''} title={p.title} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen style={{width:'100%',aspectRatio:'9/16',maxHeight:'80vh',border:0}} />
+      ) : (
         <video controls playsInline preload="none" poster={p.videoPoster} src={p.videoUrl}>
           {p.captions && <track kind="captions" src={p.captions} label="Captions" default />}
         </video>
-      ) : <WorkShowcase projects={[p]} collection sequence />}
+      )) : <WorkShowcase projects={[p]} collection sequence />}
       {p.format === 'film' && <p><a href={p.videoUrl}>Open film directly</a></p>}
       <a className="cta" href={links.WhatsApp + '?text=' + encodeURIComponent(request)}>Enquire about this style</a>
     </article>
