@@ -2,6 +2,7 @@
 .camera {
   width: 44px;
   height: 44px;
+  object-fit: contain;
   border-radius: 11px;
   flex: none;
 }

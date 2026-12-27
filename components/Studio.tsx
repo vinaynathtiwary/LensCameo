@@ -27,7 +27,7 @@ export function Brand({ full = false }: { full?: boolean }) {
     <Link className="brand" href="/">
       <Image
         className="camera"
-        src="/favicon.svg?v=studio"
+        src="/lenscameo-camera.svg"
         alt=""
         width={48}
         height={48}
