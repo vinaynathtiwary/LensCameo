@@ -112,4 +112,7 @@ export const siteConfig: SiteConfig = {
     },
   ],
 };
-export const heroReel: string = '';
+// Free-license stock video (Pexels License, free for commercial use, no attribution required):
+// Indian wedding ceremony, Pexels video 15157496. Streamed from Pexels CDN; not committed to repo.
+export const heroReel: string =
+  'https://videos.pexels.com/video-files/15157496/15157496-hd_1920_1080_25fps.mp4';
