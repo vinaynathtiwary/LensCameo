@@ -51,7 +51,7 @@ export default function Hero() {
             loop
             playsInline
             preload="metadata"
-            poster="/images/editorial/hero-optical.webp"
+            poster="/images/editorial/wedding-motif.webp" autoPlay aria-hidden="true" tabIndex={-1}
             onError={() => fail(true)}
             onPlaying={() => setPlaying(true)}
             onPause={() => setPlaying(false)}
@@ -79,14 +79,17 @@ export default function Hero() {
           />
         )}
       </div>
-      <div className="intro">
+      <div className="intro hero-copy">
         <div className="eyebrow">Photography &amp; Film Studio</div>
         <h1>
           Stories told
           <br />
           <em>in light.</em>
         </h1>
-        <p>Delhi, Gurugram, Noida, Ghaziabad &amp; Faridabad · January bookings open</p>
+        <p>Weddings, pre-weddings, car deliveries &amp; brand films — Delhi, Gurugram, Noida, Ghaziabad &amp; Faridabad · January bookings open</p>
+        <ul className="hero-badges" aria-label="Studio highlights">
+          <li>Photo + Film</li><li>Delhi NCR</li><li>January bookings open</li>
+        </ul>
         <div className="actions">
           <Chat />
           <Link className="more" href="/work">
