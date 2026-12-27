@@ -1,15 +1,7 @@
 'use client';
 import Image from 'next/image';
 import Link from 'next/link';
-import {
-  ArrowLeft,
-  ArrowRight,
-  ArrowDown,
-  Pause,
-  Play,
-  Volume2,
-  VolumeX,
-} from 'lucide-react';
+import { ArrowRight, ArrowDown } from 'lucide-react';
 import { heroReel } from '@/data/siteConfig';
 import { useState, useRef, useEffect } from 'react';
 import { Chat } from './Studio';
@@ -22,12 +14,10 @@ const slides = [
   ['doc-study', 'A magnifier beside illuminated strips of film'],
 ];
 export default function Hero() {
-  const [index, show] = useState(0);
+  const index = 0;
   const firstImage = useRef(true);
   const player = useRef<HTMLVideoElement>(null);
   const [failed, fail] = useState(false);
-  const [playing, setPlaying] = useState(false);
-  const [muted, mute] = useState(true);
   const reel = heroReel && !failed;
   useEffect(() => {
     const video = player.current;
@@ -35,7 +25,7 @@ export default function Hero() {
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     function update() {
       if (motion.matches) video?.pause();
-      else video?.play().catch(() => setPlaying(false));
+      else video?.play().catch(() => {});
     }
     update();
     motion.addEventListener('change', update);
@@ -47,14 +37,12 @@ export default function Hero() {
         {reel ? (
           <video
             ref={player}
-            muted={muted}
+            muted
             loop
             playsInline
             preload="metadata"
             poster="/images/editorial/wedding-motif.webp" autoPlay aria-hidden="true" tabIndex={-1}
             onError={() => fail(true)}
-            onPlaying={() => setPlaying(true)}
-            onPause={() => setPlaying(false)}
             onTimeUpdate={(e) => {
               if (e.currentTarget.currentTime >= 15)
                 e.currentTarget.currentTime = 0;
@@ -101,51 +89,6 @@ export default function Hero() {
         <a href="#categories">
           <ArrowDown size={19} /> Scroll to explore
         </a>
-        <div className="controls">
-          {reel ? (
-            <>
-              <button
-                aria-label={playing ? 'Pause reel' : 'Play reel'}
-                onClick={() => {
-                  if (playing) player.current?.pause();
-                  else player.current?.play().catch(() => fail(true));
-                }}
-              >
-                {playing ? <Pause /> : <Play />}
-              </button>
-              <button
-                aria-label={muted ? 'Turn sound on' : 'Mute reel'}
-                onClick={() => mute(!muted)}
-              >
-                {muted ? <VolumeX /> : <Volume2 />}
-              </button>
-            </>
-          ) : (
-            <>
-              <span aria-live="polite">0{index + 1}</span>
-              <i
-                style={
-                  {
-                    '--progress': ((index + 1) * 100) / slides.length + '%',
-                  } as React.CSSProperties
-                }
-              />
-              03
-              <button
-                aria-label="Previous image"
-                onClick={() => show((index + 2) % 3)}
-              >
-                <ArrowLeft />
-              </button>
-              <button
-                aria-label="Next image"
-                onClick={() => show((index + 1) % 3)}
-              >
-                <ArrowRight />
-              </button>
-            </>
-          )}
-        </div>
       </div>
     </section>
   );
