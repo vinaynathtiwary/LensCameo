@@ -7,5 +7,4 @@ coverage/
 !.env.example
 
 /out/
-/portfolio/media/
 /data/approved.json
