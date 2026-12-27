@@ -60,6 +60,11 @@ export default function Home() {
           </div>
         </section>
       )}
+      <section className="wrap">
+        <h2>Wedding photographer &amp; pre-wedding shoot in Delhi NCR</h2>
+        <p>LensCameo Motion Production is a photography and film studio serving Delhi, Noida, Gurugram, Ghaziabad and Faridabad. We shoot weddings, pre-wedding and engagement sessions, birthdays, car delivery films, brand films and documentaries. January bookings are open — see our <Link href="/work">portfolio</Link>, explore <Link href="/services">services</Link> or read <Link href="/faq">booking FAQs</Link>.</p>
+        <p>Follow our latest reels on <a href="https://www.instagram.com/lenscameo">Instagram</a> and <a href="https://www.youtube.com/@LensCameo">YouTube</a>.</p>
+      </section>
       <section className="wrap closing">
         <h2>Have a shoot in mind?</h2>
         <Chat />

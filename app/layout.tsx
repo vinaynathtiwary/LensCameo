@@ -11,15 +11,20 @@ const serif = localFont({
     { path: './regular.woff2', weight: '500' },
     { path: './italic.woff2', weight: '500', style: 'italic' },
   ],
-  variable: '--serif',
+  variable: '--serif', display: 'swap',
 });
-const sans = localFont({ src: './jakarta.woff2', weight: '400 600', variable: '--sans' });
+const sans = localFont({ src: './jakarta.woff2', weight: '400 600', variable: '--sans', display: 'swap' });
 export const metadata = {
   title: {
-    default: 'Photography & Film in Delhi NCR | LensCameo',
+    default: 'Wedding Photographer & Pre-Wedding Shoot in Delhi NCR | LensCameo',
     template: '%s | LensCameo',
   },
   description: site.defaultDescription,
+  keywords: ['wedding photographer Delhi NCR','wedding photographer Noida','pre-wedding shoot Delhi NCR','pre-wedding photographer Noida','engagement photography Delhi','birthday photographer Noida','car delivery film Delhi NCR','brand film production Delhi','LensCameo Motion Production'],
+  robots: { index: true, follow: true },
+  alternates: { canonical: site.siteUrl },
+  openGraph: { title: 'Wedding Photographer & Pre-Wedding Shoot in Delhi NCR | LensCameo', description: site.defaultDescription, url: site.siteUrl, siteName: site.fullBrandName, locale: site.locale, type: 'website' },
+  twitter: { card: 'summary_large_image', title: 'LensCameo Motion Production — Delhi NCR', description: site.defaultDescription },
   icons: {
     icon: [{ url: '/favicon.svg?v=studio', type: 'image/svg+xml', sizes: 'any' }],
     apple: '/apple-touch-icon.png',
@@ -28,16 +33,23 @@ export const metadata = {
 };
 const schema = {
   '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
+  '@type': ['LocalBusiness','ProfessionalService'],
   '@id': site.siteUrl + '/#studio',
   name: site.fullBrandName,
   logo: site.siteUrl + '/LensCameo-Studio.svg',
   url: site.siteUrl,
   description: site.defaultDescription,
+  keywords: ['wedding photographer Delhi NCR','wedding photographer Noida','pre-wedding shoot Delhi NCR','pre-wedding photographer Noida','engagement photography Delhi','birthday photographer Noida','car delivery film Delhi NCR','brand film production Delhi','LensCameo Motion Production'],
+  robots: { index: true, follow: true },
+  alternates: { canonical: site.siteUrl },
+  openGraph: { title: 'Wedding Photographer & Pre-Wedding Shoot in Delhi NCR | LensCameo', description: site.defaultDescription, url: site.siteUrl, siteName: site.fullBrandName, locale: site.locale, type: 'website' },
+  twitter: { card: 'summary_large_image', title: 'LensCameo Motion Production — Delhi NCR', description: site.defaultDescription },
   areaServed: contactConfig.serviceAreas,
   email: contactConfig.email,
   telephone: contactConfig.phone,
-  sameAs: [links.Instagram, links.Facebook, links.LinkedIn],
+  sameAs: [links.Instagram, links.Facebook, links.LinkedIn, links.YouTube],
+  priceRange: '₹₹',
+  openingHours: 'Mo-Su 09:00-21:00',
 };
 export default function RootLayout({
   children,
@@ -51,6 +63,10 @@ export default function RootLayout({
       className={serif.variable + ' ' + sans.variable}
       suppressHydrationWarning
     >
+      <head>
+        <link rel="preconnect" href="https://www.youtube-nocookie.com" />
+        <link rel="preconnect" href="https://i.ytimg.com" />
+      </head>
       <body>
         <a href="#main" className="skip">
           Skip to content
@@ -59,6 +75,8 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
         />
+        {process.env.NEXT_PUBLIC_GA_ID && (<><script async src={'https://www.googletagmanager.com/gtag/js?id='+process.env.NEXT_PUBLIC_GA_ID} /><script dangerouslySetInnerHTML={{__html:`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${process.env.NEXT_PUBLIC_GA_ID}')`}} /></>)}
+        {process.env.NEXT_PUBLIC_FB_PIXEL_ID && (<script dangerouslySetInnerHTML={{__html:`!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${process.env.NEXT_PUBLIC_FB_PIXEL_ID}');fbq('track','PageView')`}} />)}
         <SiteHeader />
         <noscript>
           <style>{'@media(max-width:949px){#menu{display:none} .fallback-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;padding:12px;background:#24151f;color:white}} @media(min-width:950px){.fallback-nav{display:none}}'}</style>
