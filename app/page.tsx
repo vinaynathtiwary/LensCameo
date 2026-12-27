@@ -8,6 +8,7 @@ import Categories from '@/components/Categories';
 import { Chat } from '@/components/Studio';
 import { siteConfig } from '@/data/siteConfig';
 import WorkShowcase from '@/components/WorkShowcase';
+import Reveal from '@/components/Reveal';
 import { published, reviews } from '@/lib/published';
 export const metadata = buildPageMetadata(mainPages.home);
 export default function Home() {
@@ -15,19 +16,26 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <div className="marquee" aria-hidden="true"><div className="marquee-track">
+        {[0,1].map(n=>(<span key={n}>Weddings ✦ Pre-Weddings ✦ Engagement ✦ Birthdays ✦ Car Deliveries ✦ Brand Films ✦ Documentaries ✦ Delhi NCR ✦&nbsp;</span>))}
+      </div></div>
+      <section className="stats wrap-tight" aria-label="LensCameo at a glance">
+        {[['13+','Portfolio stories'],['5','Cities across Delhi NCR'],['Photo + Film','One creative team'],['Jan 2027','Bookings open']].map(([a,b])=>(
+          <div key={b}><strong>{a}</strong><span>{b}</span></div>))}
+      </section>
       <Videos projects={featured} />
       {featured.length > 0 && (
-        <section className="wrap">
-          <h2>Featured work</h2>
-          <WorkShowcase projects={featured} featured />
+        <section className="wrap"><Reveal>
+          <p className="eyebrow">Selected portfolio</p><h2>Featured work</h2>
+          <WorkShowcase projects={featured} featured /></Reveal>
         </section>
       )}
       <section className="wrap" id="categories">
-        <h2>What we shoot</h2>
+        <Reveal><p className="eyebrow">Celebrations &amp; brands</p><h2>What we shoot</h2></Reveal>
         <Categories projects={published} />
       </section>
       <section className="wrap steps">
-        <h2>How booking works</h2>
+        <Reveal><p className="eyebrow">Simple &amp; guided</p><h2>How booking works</h2></Reveal>
         <div className="timeline">
           {siteConfig.howWeWork.map((s) => (
             <article key={s.title}>
@@ -40,7 +48,7 @@ export default function Home() {
       </section>
       {reviews.length > 0 && (
         <section className="wrap">
-          <h2>Client reviews</h2>
+          <Reveal><p className="eyebrow">Kind words</p><h2>Client reviews</h2></Reveal>
           <div className="reviews">
             {reviews.map((r) => (
               <figure key={r.photo.src}>
@@ -65,10 +73,10 @@ export default function Home() {
         <p>LensCameo Motion Production is a photography and film studio serving Delhi, Noida, Gurugram, Ghaziabad and Faridabad. We shoot weddings, pre-wedding and engagement sessions, birthdays, car delivery films, brand films and documentaries. January bookings are open — see our <Link href="/work">portfolio</Link>, explore <Link href="/services">services</Link> or read <Link href="/faq">booking FAQs</Link>.</p>
         <p>Follow our latest reels on <a href="https://www.instagram.com/lenscameo">Instagram</a> and <a href="https://www.youtube.com/@LensCameo">YouTube</a>.</p>
       </section>
-      <section className="wrap closing">
+      <section className="wrap closing"><Reveal>
         <h2>Have a shoot in mind?</h2>
         <Chat />
-        <div className="service-links"><Link href="/contact">Check availability</Link><Link href="/work">Explore work</Link></div>
+        <div className="service-links"><Link href="/contact">Check availability</Link><Link href="/work">Explore work</Link></div></Reveal>
       </section>
     </>
   );
