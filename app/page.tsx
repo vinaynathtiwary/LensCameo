@@ -17,11 +17,15 @@ export default function Home() {
     <>
       <Hero />
       <div className="marquee" aria-hidden="true"><div className="marquee-track">
-        {[0,1].map(n=>(<span key={n}>Weddings ✦ Pre-Weddings ✦ Engagement ✦ Birthdays ✦ Car Deliveries ✦ Brand Films ✦ Documentaries ✦ Delhi NCR ✦&nbsp;</span>))}
+        {[0,1].map(n=>(
+          <span className="marquee-group" key={n}>
+            {['Weddings','Pre-Weddings','Engagement','Birthdays','Car Deliveries','Brand Films','Documentaries','Delhi NCR'].map(w=>(
+              <span className="marquee-item" key={w}>{w}<i>✦</i></span>))}
+          </span>))}
       </div></div>
       <section className="stats wrap-tight" aria-label="LensCameo at a glance">
-        {[['13+','Portfolio stories'],['5','Cities across Delhi NCR'],['Photo + Film','One creative team'],['Jan 2027','Bookings open']].map(([a,b])=>(
-          <div key={b}><strong>{a}</strong><span>{b}</span></div>))}
+        {[['13+','Portfolio stories','Films & photo galleries'],['5','Cities','Across Delhi NCR'],['Photo + Film','One creative team','Still & motion, together'],['Jan 2027','Bookings open','Reserve your date']].map(([a,b,c],i)=>(
+          <div className="stat-card" key={b}><em>0{i+1}</em><strong>{a}</strong><span>{b}</span><small>{c}</small></div>))}
       </section>
       <Videos projects={featured} />
       {featured.length > 0 && (
@@ -38,7 +42,7 @@ export default function Home() {
         <Reveal><p className="eyebrow">Simple &amp; guided</p><h2>How booking works</h2></Reveal>
         <div className="timeline">
           {siteConfig.howWeWork.map((s) => (
-            <article key={s.title}>
+            <article key={s.title} className="step-card">
               <em>{s.stepNumber}</em>
               <h3>{s.title}</h3>
               <p>{s.description}</p>

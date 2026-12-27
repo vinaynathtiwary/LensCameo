@@ -1,19 +1,21 @@
 import Link from 'next/link';
-import localFont from 'next/font/local';
+import { Cormorant_Garamond, Manrope } from 'next/font/google';
 import { siteConfig as site } from '@/data/siteConfig';
 import { contactConfig } from '@/data/contact';
-import { Brand, Contacts, links, WhatsAppIcon } from '@/components/Studio';
+import { Brand, Contacts, links } from '@/components/Studio';
 import SiteHeader from '@/components/SiteHeader';
 import './globals.css';
 
-const serif = localFont({
-  src: [
-    { path: './regular.woff2', weight: '500' },
-    { path: './italic.woff2', weight: '500', style: 'italic' },
-  ],
+// Film-production pairing: Cormorant Garamond (cinematic editorial serif for
+// headlines) + Manrope (clean modern sans for body/UI).
+const serif = Cormorant_Garamond({
+  subsets: ['latin'], weight: ['500', '600'], style: ['normal', 'italic'],
   variable: '--serif', display: 'swap',
 });
-const sans = localFont({ src: './jakarta.woff2', weight: '400 600', variable: '--sans', display: 'swap' });
+const sans = Manrope({
+  subsets: ['latin'], weight: ['400', '500', '600', '700'],
+  variable: '--sans', display: 'swap',
+});
 export const metadata = {
   title: {
     default: 'Wedding Photographer & Pre-Wedding Shoot in Delhi NCR | LensCameo',
@@ -85,25 +87,38 @@ export default function RootLayout({
           )}</div>
         </noscript>
         <main id="main">{children}</main>
-        <footer>
-          <Brand full />
-          <div className="footer-links">
-            <Link href="/work">Work</Link>
-            <Link href="/services">Services</Link>
-            <Link href="/contact">Contact</Link>
-            <Link href="/faq">FAQ</Link>
-            <Link href="/privacy">Privacy</Link>
+        <footer className="site-footer">
+          <div className="footer-grid">
+            <div className="footer-brand">
+              <Brand full />
+              <p>Stories told in light — wedding, pre-wedding, car delivery &amp; brand films across Delhi NCR.</p>
+              <Contacts />
+            </div>
+            <nav className="footer-col" aria-label="Footer">
+              <h2>Explore</h2>
+              <div className="footer-links">
+                <Link href="/work">Work</Link>
+                <Link href="/services">Services</Link>
+                <Link href="/contact">Contact</Link>
+                <Link href="/faq">FAQ</Link>
+                <Link href="/privacy">Privacy</Link>
+              </div>
+            </nav>
+            <div className="footer-col">
+              <h2>Get in touch</h2>
+              <div className="footer-links">
+                <a href={links.WhatsApp}>Enquire on WhatsApp</a>
+                <a href={links.Email}>{contactConfig.email}</a>
+                <a href={links.Instagram}>Instagram</a>
+                <a href={links.YouTube}>YouTube</a>
+              </div>
+            </div>
           </div>
-          <Contacts />
+          <div className="footer-base">
+            <span>© {new Date().getFullYear()} {site.fullBrandName}</span>
+            <span>Delhi · Gurugram · Noida · Ghaziabad · Faridabad</span>
+          </div>
         </footer>
-        <a
-          className="floating-whatsapp"
-          href={links.WhatsApp}
-          aria-label="Chat with LensCameo on WhatsApp"
-          title="Chat on WhatsApp"
-        >
-          <WhatsAppIcon size={30} />
-        </a>
       </body>
     </html>
   );
